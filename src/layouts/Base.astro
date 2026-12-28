@@ -6,7 +6,6 @@ import MobileBar from '../components/MobileBar.astro';
 import { company, isProduction } from '../lib/site';
 import { href } from '../lib/url';
 import manropeUrl from '../assets/fonts/Manrope-normal-latin.woff2?url';
-import serifUrl from '../assets/fonts/InstrumentSerif-normal-latin.woff2?url';
 
 interface Props {
   title: string;
@@ -61,7 +60,7 @@ const jsonLd = [business, ...schema];
     <link rel="icon" href={href('/favicon.svg')} type="image/svg+xml" />
     <link rel="icon" href={href('/favicon-32.png')} sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href={href('/apple-touch-icon.png')} />
-    <meta name="theme-color" content="#faf8f5" />
+    <meta name="theme-color" content="#ffffff" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pl_PL" />
     <meta property="og:site_name" content={company.name} />
@@ -69,7 +68,6 @@ const jsonLd = [business, ...schema];
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <link rel="preload" href={manropeUrl} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={serifUrl} as="font" type="font/woff2" crossorigin />
     <script is:inline>document.documentElement.classList.add('js')</script>
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>

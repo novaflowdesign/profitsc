@@ -5,9 +5,11 @@ Pełny brief: `BRIEF.md` (poza repo). Strategia i układy: `notatki/` (poza repo
 ## Ustalenia
 - Cel: zapytania o wycenę (formularz, telefon). Główny filar to **firmy** (gabinety stomatologiczne i lekarskie), potem dom.
 - Domena: `https://profit-sc.eu` (bez www). Główny tel. **605 090 322**, drugi 605 999 919, trzeci 724 244 242 tylko w kontakcie. E-mail: projektyprofitsc@gmail.com.
-- Układ strony głównej: **B „Portfolio studia”**: duże zdjęcia z konkretnymi podpisami, tekst nigdy na zdjęciu.
-- Fonty: Instrument Serif (tylko nagłówki ≥ 32 px) + Manrope, lokalnie w `public/fonts/`.
-- Kolory: tło `#FAF8F5`, piasek `#E9E3D9`, tekst `#222120`, drugorzędny `#5E5A54`, akcent `#B3261E` (jedyny akcent). Kolory logo tylko w logo.
+- Kierunek wizualny (zmiana z 2026-12-28 po porównaniu z meblemorawiec.pl): **czysty, minimalny premium**. Duże zdjęcia, biel, dużo powietrza, lekkie nagłówki, małe etykiety wersalikami z kreską akcentu, przyciski grafitowe wersalikami. Nie kopiujemy ich układu, tekstów ani kolorów (oni: brąz/złoto, tekst na zdjęciu).
+- Hero: duże zdjęcie, tekst na białym panelu nachodzącym na zdjęcie (nigdy bezpośrednio na zdjęciu).
+- Font: tylko Manrope (zmienny 200–800), lokalnie w `src/assets/fonts/`. Nagłówki 300, tekst 400.
+- Kolory: biel `#FFFFFF`, tło sekcji `#F5F4F1`, linie `#E4E1DB`, tekst `#262624`, drugorzędny `#6B6862`, ciemne sekcje `#1B1B1A` (tekst `#B8B5AE`), akcent `#B3261E` (na ciemnym `#E0574F`), tylko w drobnych detalach. Kolory logo tylko w logo.
+- Zdjęcia: tymczasowo ze starej strony klienta (archive.org, `materialy/archiwum-zdjec/`), lekko odsycone. Wymiana na nowe zdjęcia od klienta = priorytet. Realizacje mają `zgodaKlienta: false`, dopóki klient nie potwierdzi.
 - Logo: znak narysowany w SVG (`src/components/Logo.astro`), napis składany Manrope. Brak wektora od klienta.
 - Menu: Dla firm · Dla domu · Realizacje · O firmie · Kontakt + [Wycena]. Na telefonie stały pasek Zadzwoń / Wycena.
 - Mapa strony i adresy: `notatki/strategia.md` (sekcje 3–4). Krótkie adresy bez polskich znaków, z ukośnikiem na końcu.

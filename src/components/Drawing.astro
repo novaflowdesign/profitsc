@@ -5,8 +5,8 @@ interface Props { variant?: 'gabinet' | 'kuchnia' | 'recepcja'; class?: string; 
 const { variant = 'gabinet', class: cls = '', label, fit = 'cover' } = Astro.props;
 const gid = `siatka-${Math.random().toString(36).slice(2, 8)}`;
 ---
-<figure class={`relative overflow-hidden bg-sand ${cls}`}>
-  <svg viewBox="0 0 800 500" preserveAspectRatio={fit === 'cover' ? 'xMidYMid slice' : 'xMidYMid meet'} class="absolute inset-0 h-full w-full text-[#9a9184]" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25">
+<figure class={`relative overflow-hidden bg-alt ${cls}`}>
+  <svg viewBox="0 0 800 500" preserveAspectRatio={fit === 'cover' ? 'xMidYMid slice' : 'xMidYMid meet'} class="absolute inset-0 h-full w-full text-[#a8a39a]" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25">
     <defs><pattern id={gid} width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" stroke-width=".5" /></pattern></defs>
     <rect x="-1600" y="-800" width="4000" height="2100" fill={`url(#${gid})`} stroke="none" opacity=".35" />
     <line x1="60" y1="430" x2="740" y2="430" stroke-width="1.5" />
@@ -41,7 +41,7 @@ const gid = `siatka-${Math.random().toString(36).slice(2, 8)}`;
       </g>
     )}
   </svg>
-  <figcaption class="absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] bg-paper/90 px-2.5 py-1.5 text-[0.8125rem] leading-snug text-muted">
+  <figcaption class="absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] bg-white/90 px-2.5 py-1.5 text-[0.8125rem] leading-snug text-muted">
     Rysunek poglądowy · {label} <Todo note="zdjęcie" />
   </figcaption>
 </figure>

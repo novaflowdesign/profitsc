@@ -1,23 +1,31 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Drawing from '../components/Drawing.astro';
+import Photo from '../components/Photo.astro';
 import Todo from '../components/Todo.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import { company, mainPhone, servicesBusiness, servicesHome } from '../lib/site';
 import { href } from '../lib/url';
 
-// Wyróżnione realizacje z kolekcji pojawią się tu, gdy dostaniemy zdjęcia.
-// Do tego czasu: zaślepki z poglądowym rysunkiem.
-const featured = [
-  { variant: 'gabinet', grupa: 'Dla firm', tytul: 'Gabinet stomatologiczny', label: 'zabudowa gabinetu stomatologicznego' },
-  { variant: 'kuchnia', grupa: 'Dla domu', tytul: 'Kuchnia na wymiar', label: 'kuchnia z zabudową do sufitu' },
-  { variant: 'recepcja', grupa: 'Dla firm', tytul: 'Lada recepcyjna', label: 'recepcja przychodni lub salonu' },
-] as const;
+const all = (await getCollection('realizacje')).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
+const featured = all.filter((r) => r.data.wyrozniona);
+const hero = featured[0];
+// Siatka pomija zdjęcie z hero, żeby się nie powtarzało.
+const grid = featured.slice(1, 6);
+// Kafle „dla firm / dla domu”: drugie ujęcie realizacji, jeśli jest; inaczej okładka innej niż hero.
+const coverFor = (g: 'firma' | 'dom') => {
+  const r = all.find((x) => x.data.grupa === g && x.data.zdjecia.length) ?? all.find((x) => x.data.grupa === g && x.id !== hero?.id);
+  return r?.data.zdjecia[0]?.src ?? r?.data.okladka;
+};
+
+const kategoriaLabel: Record<string, string> = {
+  stomatologia: 'Gabinety', 'gabinet-lekarski': 'Gabinety', salon: 'Salony', recepcja: 'Recepcje', biuro: 'Biura',
+  'hotel-instytucja': 'Hotele i instytucje', kuchnia: 'Kuchnie', szafa: 'Szafy', lazienka: 'Łazienki', inne: 'Inne',
+};
 
 const references = [
-  'Hotel Novotel Katowice', 'Hotel Ostaniec, Podlesice', 'Wisła Kraków S.A.', 'Tauron Dystrybucja, Trzebinia',
-  'Zatorland', 'Urząd Miasta Chrzanów', 'Starostwo Powiatowe w Chrzanowie', 'Urząd Miejski w Libiążu',
-  'Zespół Szkół KSW w Libiążu', 'Ocynkownia Śląsk', 'Apteka Rodzinna', 'PPHU Grass, Zabierzów',
+  'Novotel Katowice', 'Hotel Ostaniec', 'Wisła Kraków', 'Tauron Dystrybucja', 'Zatorland',
+  'Urząd Miasta Chrzanów', 'Starostwo Powiatowe w Chrzanowie', 'Urząd Miejski w Libiążu', 'Ocynkownia Śląsk', 'Apteka Rodzinna',
 ];
 
 const quotes = [
@@ -26,125 +34,130 @@ const quotes = [
 ];
 
 const steps = [
-  { n: '01', t: 'Rozmowa i pomiar', d: 'Mówisz, czego potrzebujesz. Przyjeżdżamy na miejsce i mierzymy.', todo: '' },
-  { n: '02', t: 'Projekt i wycena', d: 'Dostajesz projekt z materiałami i okuciami oraz wycenę.', todo: 'czy projekt 3D, czy płatny' },
-  { n: '03', t: 'Produkcja', d: 'Wykonujemy meble według zatwierdzonego projektu.', todo: 'potwierdzić: własny zakład przy Fabrycznej?' },
-  { n: '04', t: 'Montaż i serwis', d: 'Montujemy i regulujemy na miejscu.', todo: 'co obejmuje serwis po montażu' },
+  { n: '01', t: 'Rozmowa i pomiar', d: 'Opowiadasz, czego potrzebujesz. Przyjeżdżamy na miejsce i dokładnie mierzymy.' },
+  { n: '02', t: 'Projekt i wycena', d: 'Dostajesz projekt z dobranymi materiałami i okuciami oraz konkretną wycenę.' },
+  { n: '03', t: 'Produkcja', d: 'Wykonujemy meble według zatwierdzonego projektu, pod wymiar Twojego wnętrza.' },
+  { n: '04', t: 'Montaż', d: 'Montujemy i regulujemy na miejscu. Odbierasz gotowe wnętrze.' },
 ];
 
 const faq = [
-  { q: 'Ile kosztują meble na wymiar?', a: 'Cena zależy od wymiarów, materiału frontów i blatów, okuć (np. ciche domyki, szuflady na pełny wysuw), oświetlenia, liczby nietypowych elementów oraz miejsca montażu. Dokładną wycenę przygotowujemy po pomiarze i wyborze materiałów.', todo: 'orientacyjne ceny „od” albo informacja, czy pomiar i projekt są płatne' },
-  { q: 'Ile trwa realizacja?', a: '', todo: 'typowy czas: kuchnia, szafa, cały gabinet, od akceptacji projektu do montażu' },
+  { q: 'Ile kosztują meble na wymiar?', a: 'Cena zależy od wymiarów, materiału frontów i blatów, okuć (np. ciche domyki, szuflady na pełny wysuw), oświetlenia i liczby nietypowych elementów. Dokładną wycenę przygotowujemy po pomiarze i wyborze materiałów.', todo: 'orientacyjne ceny „od”, czy pomiar i projekt są płatne' },
+  { q: 'Ile trwa realizacja?', a: '', todo: 'typowy czas: kuchnia, szafa, cały gabinet' },
   { q: 'Czy możecie pracować, gdy gabinet przyjmuje pacjentów?', a: '', todo: 'montaż po godzinach, w weekend, etapami' },
-  { q: 'Jaką dajecie gwarancję?', a: '', todo: 'okres gwarancji i co obejmuje, serwis po montażu' },
-  { q: 'Gdzie dojeżdżacie?', a: `${company.serviceArea.charAt(0).toUpperCase()}${company.serviceArea.slice(1)}.`, todo: 'koszt dojazdu i od jakiej wielkości zlecenia jedziecie dalej' },
+  { q: 'Jaką dajecie gwarancję?', a: '', todo: 'okres i zakres gwarancji, serwis po montażu' },
+  { q: 'Gdzie dojeżdżacie?', a: 'Chrzanów i okolice w promieniu ok. 50 km. Gabinety i większe zlecenia dla firm realizujemy w całej Polsce.', todo: '' },
   { q: 'Jak wygląda płatność? Czy wystawiacie fakturę?', a: '', todo: 'zaliczka, etapy płatności, faktura VAT' },
 ];
-
-const pageSchema = [{
-  '@context': 'https://schema.org',
-  '@type': 'WebPage',
-  name: 'Meble na wymiar dla gabinetów, firm i domów – Profit S.C. Chrzanów',
-  about: { '@id': new URL(`${import.meta.env.BASE_URL}#firma`, Astro.site).href },
-}];
 ---
 <Base
   title="Meble na wymiar Chrzanów: gabinety, firmy i domy | Profit S.C."
   description="Producent mebli na wymiar z Chrzanowa. Zabudowy gabinetów stomatologicznych i lekarskich, recepcje, biura i hotele oraz kuchnie i szafy. Pomiar, projekt, produkcja i montaż."
-  schema={pageSchema}
 >
-  <!-- HERO: zdjęcie na całą szerokość, tekst pod spodem na pełnym tle -->
-  <section aria-labelledby="h1">
-    <Drawing variant="gabinet" fit="contain" label="najlepsza realizacja gabinetu" class="aspect-[4/3] w-full md:aspect-auto md:h-[56vh] md:min-h-[26rem] md:max-h-[42rem]" />
-    <div class="wrap grid gap-6 pt-7 pb-14 md:grid-cols-12 md:gap-10 md:pt-12 md:pb-24">
-      <div class="md:col-span-8">
-        <p class="eyebrow">Producent mebli · Chrzanów · od {company.foundingYear} r.</p>
-        <h1 id="h1" class="mt-3 text-[2.5rem] sm:text-6xl lg:text-[5.25rem]">Meble na wymiar dla&nbsp;gabinetów, firm i&nbsp;domów</h1>
-      </div>
-      <div class="flex flex-col justify-end gap-6 md:col-span-4">
-        <p class="text-[1.0625rem] leading-relaxed text-muted md:text-lg">Projektujemy, produkujemy i montujemy. Jeden wykonawca od pomiaru do ostatniej regulacji zawiasów.</p>
-        <div class="flex flex-col gap-3">
+  <!-- HERO: duże zdjęcie, tekst na pełnym białym panelu (czytelny na każdym ekranie) -->
+  <section class="relative" aria-labelledby="h1">
+    <Photo
+      src={hero?.data.okladka}
+      alt={hero?.data.okladkaAlt ?? 'Zabudowa gabinetu'}
+      priority
+      sizes="100vw"
+      widths={[640, 960, 1280, 1600, 2000, 2400]}
+      fallback="gabinet"
+      fallbackLabel="najlepsza realizacja"
+      class="aspect-[4/3] w-full md:aspect-auto md:h-[calc(100svh-5rem)] md:max-h-[52rem] md:min-h-[34rem]"
+    />
+    <div class="wrap md:absolute md:inset-x-0 md:bottom-0">
+      <div class="relative bg-white pt-8 pb-10 md:-mb-px md:max-w-[40rem] md:px-12 md:pt-12 md:pb-12">
+        <p class="eyebrow"><span class="hidden sm:inline">Producent mebli ·&nbsp;</span>Chrzanów · od {company.foundingYear} r.</p>
+        <h1 id="h1" class="h-display mt-5">Meble na wymiar dla gabinetów, firm i&nbsp;domów</h1>
+        <p class="lead mt-5 max-w-[32rem]">Projektujemy, produkujemy i montujemy. Jeden wykonawca od pomiaru do ostatniej regulacji.</p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
           <a href={href('/kontakt/#wycena')} class="btn btn-primary">Poproś o wycenę</a>
-          <a href={`tel:${mainPhone.tel}`} data-track="phone" class="btn btn-ghost">Zadzwoń: {mainPhone.display}</a>
+          <a href={`tel:${mainPhone.tel}`} data-track="phone" class="btn btn-ghost">{mainPhone.display}</a>
         </div>
       </div>
     </div>
+    {hero && <p class="wrap mt-3 text-right text-[0.8125rem] text-muted md:absolute md:inset-x-0 md:top-5 md:mt-0"><a href={href(`/realizacje/${hero.id}/`)} class="md:bg-dark/75 md:px-3 md:py-1.5 md:text-white md:hover:bg-dark">{hero.data.tytul}, {hero.data.miasto}</a></p>}
   </section>
 
-  <!-- DWIE ŚCIEŻKI: firmy pierwsze -->
-  <section aria-labelledby="dla-kogo" class="border-y border-line">
-    <h2 id="dla-kogo" class="sr-only">Dla kogo pracujemy</h2>
-    <div class="wrap grid md:grid-cols-2">
-      <div class="py-12 md:border-r md:border-line md:py-16 md:pr-12" data-reveal>
-        <p class="eyebrow">Dla firm</p>
-        <h3 class="mt-3 text-4xl md:text-5xl">Gabinety, salony, biura i&nbsp;hotele</h3>
-        <p class="mt-5 max-w-prose text-muted">Zabudowy, które łatwo utrzymać w czystości i które znoszą codzienną dezynfekcję. Jeden wykonawca, jeden termin, faktura. <Todo note="potwierdzić: montaż poza godzinami przyjęć, atesty materiałów" /></p>
-        <ul class="mt-8 divide-y divide-line border-y border-line">
-          {servicesBusiness.map((s) => (
-            <li><a href={href(s.path)} class="arrow-link w-full justify-between py-3.5">{s.label}<span aria-hidden="true">→</span></a></li>
-          ))}
-        </ul>
-      </div>
-      <div class="border-t border-line py-12 md:border-t-0 md:py-16 md:pl-12" data-reveal>
-        <p class="eyebrow">Dla domu</p>
-        <h3 class="mt-3 text-4xl md:text-5xl">Kuchnie, szafy i&nbsp;łazienki</h3>
-        <p class="mt-5 max-w-prose text-muted">Meble dopasowane do ścian, które nie zawsze są proste, i do tego, jak naprawdę mieszkasz. Wycenę dostajesz przed decyzją, a pomiar, produkcję i montaż robi ta sama firma.</p>
-        <ul class="mt-8 divide-y divide-line border-y border-line">
-          {servicesHome.map((s) => (
-            <li><a href={href(s.path)} class="arrow-link w-full justify-between py-3.5">{s.label}<span aria-hidden="true">→</span></a></li>
-          ))}
-        </ul>
-      </div>
+  <!-- DLA KOGO: firmy pierwsze -->
+  <section aria-labelledby="dla-kogo" class="wrap pt-20 md:pt-32">
+    <div class="max-w-2xl">
+      <p class="eyebrow">Co robimy</p>
+      <h2 id="dla-kogo" class="h-section mt-5">Zabudowy, które pasują do wnętrza i&nbsp;do sposobu pracy</h2>
     </div>
-  </section>
-
-  <!-- REALIZACJE: naprzemiennie zdjęcie i opis projektu -->
-  <section aria-labelledby="realizacje" class="wrap pt-20 md:pt-28">
-    <div class="flex flex-wrap items-end justify-between gap-4">
-      <h2 id="realizacje" class="text-5xl md:text-6xl">Wybrane realizacje</h2>
-      <a href={href('/realizacje/')} class="arrow-link">Wszystkie realizacje <span aria-hidden="true">→</span></a>
-    </div>
-    <div class="mt-12 space-y-20 md:mt-16 md:space-y-28">
-      {featured.map((p, i) => (
-        <article class="grid items-center gap-8 md:grid-cols-12 md:gap-12" data-reveal>
-          <Drawing variant={p.variant} label={p.label} class={`aspect-[4/3] md:col-span-7 ${i % 2 ? 'md:order-2' : ''}`} />
-          <div class={`md:col-span-5 ${i % 2 ? 'md:order-1' : ''}`}>
-            <p class="eyebrow">{p.grupa} · <Todo note="miasto, rok" /></p>
-            <h3 class="mt-3 text-4xl">{p.tytul}</h3>
-            <dl class="mt-6 grid gap-4 text-[0.98rem]">
-              <div><dt class="font-semibold">Potrzeba</dt><dd class="text-muted"><Todo /></dd></div>
-              <div><dt class="font-semibold">Rozwiązanie</dt><dd class="text-muted"><Todo /></dd></div>
-              <div><dt class="font-semibold">Materiały</dt><dd class="text-muted"><Todo /></dd></div>
-              <div><dt class="font-semibold">Czas</dt><dd class="text-muted"><Todo /></dd></div>
-            </dl>
-          </div>
+    <div class="mt-12 grid gap-12 md:mt-16 md:grid-cols-2 md:gap-10">
+      {[
+        { label: 'Dla firm', title: 'Gabinety, salony, biura i hotele', text: 'Meble łatwe w utrzymaniu czystości, jeden wykonawca i jeden termin, faktura VAT.', items: servicesBusiness, cover: coverFor('firma'), fb: 'recepcja' as const, path: '/meble-dla-firm/' },
+        { label: 'Dla domu', title: 'Kuchnie, szafy i łazienki', text: 'Meble dopasowane do ścian, które nie zawsze są proste, i do tego, jak naprawdę mieszkasz.', items: servicesHome, cover: coverFor('dom'), fb: 'kuchnia' as const, path: '/dla-domu/' },
+      ].map((g) => (
+        <article data-reveal>
+          <a href={href(g.path)} class="img-zoom block" tabindex="-1" aria-hidden="true">
+            <Photo src={g.cover} alt="" fallback={g.fb} fallbackLabel={g.title.toLowerCase()} class="aspect-[3/2]" sizes="(min-width: 768px) 50vw, 100vw" />
+          </a>
+          <p class="eyebrow mt-8">{g.label}</p>
+          <h3 class="mt-3 text-[1.625rem] md:text-[1.875rem]"><a href={href(g.path)} class="hover:text-accent">{g.title}</a></h3>
+          <p class="mt-3 max-w-md text-muted">{g.text}</p>
+          <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2.5 text-[0.9375rem]">
+            {g.items.map((s) => <li><a href={href(s.path)} class="link">{s.label}</a></li>)}
+          </ul>
         </article>
       ))}
     </div>
   </section>
 
-  <!-- ZAUFANIE: referencje i opinie -->
-  <section aria-labelledby="zaufanie" class="mt-24 bg-sand/60 py-20 md:mt-32 md:py-28">
-    <div class="wrap grid gap-14 md:grid-cols-12">
-      <div class="md:col-span-5" data-reveal>
-        <h2 id="zaufanie" class="text-5xl md:text-6xl">Pracowaliśmy dla</h2>
-        <p class="mt-5 text-muted">Hotele, instytucje, szkoły, apteki i gabinety. Wybrane firmy, które wystawiły nam referencje. <Todo note="potwierdzić aktualność listy" /></p>
-        <p class="mt-8">
-          <a href={company.googleProfile} class="arrow-link" rel="noopener">
-            {company.googleRating.value}&nbsp;/&nbsp;5 z {company.googleRating.count} opinii w Google <span aria-hidden="true">→</span>
+  <!-- REALIZACJE -->
+  <section aria-labelledby="realizacje" class="wrap pt-24 md:pt-36">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="eyebrow">Realizacje</p>
+        <h2 id="realizacje" class="h-section mt-5">Ostatnio wykonane</h2>
+      </div>
+      <a href={href('/realizacje/')} class="more">Wszystkie realizacje <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="mt-12 grid gap-x-8 gap-y-14 md:mt-16 md:grid-cols-12">
+      {grid.length === 0 && <p class="md:col-span-12"><Todo note="realizacje ze zdjęciami" /></p>}
+      {grid.map((r, i) => (
+        <article class={i === 0 ? 'md:col-span-7 md:row-span-2' : i < 3 ? 'md:col-span-5' : 'md:col-span-4'} data-reveal>
+          <a href={href(`/realizacje/${r.id}/`)} class="group block">
+            <div class="img-zoom relative">
+              <Photo src={r.data.okladka} alt={r.data.okladkaAlt} class={i === 0 ? 'aspect-[4/3] md:aspect-[4/5]' : i < 3 ? 'aspect-[4/3]' : 'aspect-[4/5]'} sizes={i === 0 ? '(min-width: 768px) 58vw, 100vw' : '(min-width: 768px) 42vw, 100vw'} />
+              <span class="absolute top-4 left-4 bg-dark px-3 py-1.5 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-white">{kategoriaLabel[r.data.kategoria]}</span>
+            </div>
+            <div class="mt-5 flex items-baseline justify-between gap-4">
+              <h3 class="text-[1.25rem] font-normal group-hover:text-accent">{r.data.tytul}</h3>
+              <span class="shrink-0 text-[0.8125rem] text-muted">{r.data.miasto}</span>
+            </div>
+            {r.data.materialy.length > 0 && <p class="mt-1.5 text-[0.875rem] text-muted">{r.data.materialy.join(' · ')}</p>}
           </a>
-          <span class="block text-sm text-muted">stan: {company.googleRating.asOf}</span>
-        </p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- O FIRMIE + LICZBY -->
+  <section aria-labelledby="o-firmie" class="mt-24 bg-alt md:mt-36">
+    <div class="wrap grid gap-12 py-20 md:grid-cols-12 md:items-center md:gap-16 md:py-28">
+      <div class="md:col-span-5" data-reveal>
+        <p class="eyebrow">O firmie</p>
+        <h2 id="o-firmie" class="h-section mt-5">Producent mebli z&nbsp;Chrzanowa</h2>
+        <p class="lead mt-6">Od {company.foundingYear} roku robimy meble na wymiar dla domów, firm i instytucji: od kuchni i szaf po wyposażenie gabinetów, hoteli i urzędów.</p>
+        <dl class="mt-10 grid grid-cols-3 gap-6 border-t border-line pt-8">
+          <div class="flex flex-col-reverse gap-2"><dt class="text-[0.8125rem] text-muted">na rynku od</dt><dd class="text-[2rem] font-light leading-none">{company.foundingYear}</dd></div>
+          <div class="flex flex-col-reverse gap-2"><dt class="text-[0.8125rem] text-muted">ocena w Google</dt><dd class="text-[2rem] font-light leading-none">{company.googleRating.value}</dd></div>
+          <div class="flex flex-col-reverse gap-2"><dt class="text-[0.8125rem] text-muted">opinii w Google</dt><dd class="text-[2rem] font-light leading-none">{company.googleRating.count}</dd></div>
+        </dl>
+        <a href={href('/o-firmie/')} class="more mt-10">Poznaj nas <span aria-hidden="true">→</span></a>
       </div>
       <div class="md:col-span-7" data-reveal>
-        <ul class="grid grid-cols-1 border-t border-line text-[0.98rem] sm:grid-cols-2 md:text-base">
-          {references.map((r) => <li class="border-b border-line py-2.5 sm:py-3 sm:odd:pr-6">{r}</li>)}
+        <p class="text-[0.8125rem] font-semibold uppercase tracking-[0.14em] text-muted">Pracowaliśmy m.in. dla <Todo note="potwierdzić listę" /></p>
+        <ul class="mt-6 grid grid-cols-2 border-t border-line text-[0.9375rem] sm:grid-cols-2">
+          {references.map((r) => <li class="border-b border-line py-3.5 pr-4">{r}</li>)}
         </ul>
-        <div class="mt-12 grid gap-10 md:grid-cols-2">
+        <div class="mt-12 grid gap-10 sm:grid-cols-2">
           {quotes.map((q) => (
             <figure>
-              <blockquote class="font-serif text-2xl leading-snug">„{q.text}”</blockquote>
-              <figcaption class="mt-4 text-[0.95rem]"><span class="font-semibold">{q.who}</span><span class="text-muted">, {q.org}</span></figcaption>
+              <blockquote class="text-[1.0625rem] font-light leading-relaxed">„{q.text}”</blockquote>
+              <figcaption class="mt-4 text-[0.8125rem]"><span class="font-semibold">{q.who}</span><span class="text-muted"> · {q.org}</span></figcaption>
             </figure>
           ))}
         </div>
@@ -152,29 +165,41 @@ const pageSchema = [{
     </div>
   </section>
 
-  <!-- PROCES I PYTANIA -->
-  <section aria-labelledby="jak" class="wrap pt-20 md:pt-28">
-    <h2 id="jak" class="max-w-3xl text-5xl md:text-6xl">Jak pracujemy</h2>
-    <ol class="mt-12 grid gap-10 border-t border-line pt-10 sm:grid-cols-2 lg:grid-cols-4">
-      {steps.map((s) => (
-        <li data-reveal>
-          <span class="font-serif text-3xl text-accent" aria-hidden="true">{s.n}</span>
-          <h3 class="mt-2 font-sans text-lg font-semibold">{s.t}</h3>
-          <p class="mt-2 text-muted">{s.d}{s.todo && <> <Todo note={s.todo} /></>}</p>
-        </li>
-      ))}
-    </ol>
+  <!-- PROCES -->
+  <section aria-labelledby="jak" class="on-dark bg-dark text-white">
+    <div class="wrap py-20 md:py-28">
+      <div class="max-w-2xl">
+        <p class="eyebrow">Jak pracujemy</p>
+        <h2 id="jak" class="h-section mt-5">Cztery kroki od rozmowy do montażu</h2>
+      </div>
+      <ol class="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+        {steps.map((s) => (
+          <li class="border-t border-white/20 pt-6" data-reveal>
+            <span class="text-[0.8125rem] font-semibold tracking-[0.14em] text-accent-on-dark" aria-hidden="true">{s.n}</span>
+            <h3 class="mt-3 text-[1.25rem] font-normal">{s.t}</h3>
+            <p class="mt-3 text-[0.9375rem] text-dark-muted">{s.d}</p>
+          </li>
+        ))}
+      </ol>
+      <a href={href('/kontakt/#wycena')} class="btn btn-primary mt-14">Zacznij od wyceny</a>
+    </div>
+  </section>
 
-    <div class="mt-20 grid gap-10 md:grid-cols-12">
-      <h2 class="text-4xl md:col-span-4 md:text-5xl">Najczęstsze pytania</h2>
+  <!-- PYTANIA -->
+  <section aria-labelledby="faq" class="wrap pt-20 md:pt-32">
+    <div class="grid gap-10 md:grid-cols-12">
+      <div class="md:col-span-4">
+        <p class="eyebrow">Pytania</p>
+        <h2 id="faq" class="h-section mt-5">Zanim zadzwonisz</h2>
+      </div>
       <div class="md:col-span-8">
         {faq.map((f) => (
           <details class="group border-b border-line first:border-t">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-[1.0625rem] font-medium [&::-webkit-details-marker]:hidden">
               {f.q}
-              <span aria-hidden="true" class="text-2xl font-normal transition-transform group-open:rotate-45">+</span>
+              <span aria-hidden="true" class="text-xl font-light text-muted transition-transform group-open:rotate-45">+</span>
             </summary>
-            <div class="max-w-prose pb-6 text-muted">
+            <div class="max-w-prose pb-7 text-muted">
               {f.a && <p>{f.a}</p>}
               {f.todo && <p class={f.a ? 'mt-2' : ''}><Todo note={f.todo} /></p>}
             </div>
@@ -185,21 +210,21 @@ const pageSchema = [{
   </section>
 
   <!-- WYCENA -->
-  <section aria-labelledby="wycena-h" class="wrap pt-24 md:pt-32" id="wycena">
-    <div class="grid gap-12 border-t border-ink pt-12 md:grid-cols-12">
+  <section aria-labelledby="wycena-h" class="wrap py-24 md:py-36" id="wycena">
+    <div class="grid gap-14 md:grid-cols-12">
       <div class="md:col-span-5">
-        <h2 id="wycena-h" class="text-5xl md:text-6xl">Opowiedz, co chcesz zrobić</h2>
-        <p class="mt-5 text-lg text-muted">Wystarczy kilka zdań. Zadzwonimy, dopytamy o szczegóły i umówimy pomiar. <Todo note="czas odpowiedzi" /></p>
-        <div class="mt-10 space-y-2">
-          <p class="eyebrow">Wolisz zadzwonić?</p>
-          <a href={`tel:${mainPhone.tel}`} data-track="phone" class="block font-serif text-4xl">{mainPhone.display}</a>
-          <p class="text-muted">{company.street}, {company.postalCode} {company.city}</p>
+        <p class="eyebrow">Wycena</p>
+        <h2 id="wycena-h" class="h-section mt-5">Opowiedz, co chcesz zrobić</h2>
+        <p class="lead mt-6">Wystarczy kilka zdań. Oddzwonimy, dopytamy o szczegóły i umówimy pomiar. <Todo note="czas odpowiedzi" /></p>
+        <div class="mt-10 border-t border-line pt-8">
+          <p class="text-[0.8125rem] font-semibold uppercase tracking-[0.14em] text-muted">Wolisz zadzwonić?</p>
+          <a href={`tel:${mainPhone.tel}`} data-track="phone" class="mt-3 block text-[2rem] font-light hover:text-accent">{mainPhone.display}</a>
+          <p class="mt-1 text-muted">{company.street}, {company.postalCode} {company.city}</p>
         </div>
-        <div class="mt-10 border-l-2 border-accent pl-5">
-          <p class="font-serif text-3xl">{company.googleRating.value}&nbsp;/&nbsp;5</p>
-          <p class="text-muted">{company.googleRating.count} opinii w Google · <a class="link" href={company.googleProfile} rel="noopener">przeczytaj</a></p>
-          <p class="mt-3 text-muted">Gwarancja: <Todo note="okres i zakres" /></p>
-        </div>
+        <p class="mt-8 text-[0.9375rem] text-muted">
+          <span class="font-semibold text-ink">{company.googleRating.value}/5</span> z {company.googleRating.count} opinii w Google ·{' '}
+          <a class="link" href={company.googleProfile} rel="noopener">przeczytaj opinie</a>
+        </p>
       </div>
       <div class="md:col-span-7">
         <QuoteForm idPrefix="home" />

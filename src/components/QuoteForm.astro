@@ -4,7 +4,8 @@ import { href } from '../lib/url';
 interface Props { defaultType?: 'firma' | 'dom'; topic?: string; idPrefix?: string }
 const { defaultType, topic = '', idPrefix = 'f' } = Astro.props;
 const id = (n: string) => `${idPrefix}-${n}`;
-const field = 'mt-1.5 block w-full rounded-[2px] border border-[#8f887d] bg-white px-3.5 py-3 text-base text-ink placeholder:text-[#6f6a62] focus:border-ink focus:outline-none focus-visible:outline-2 focus-visible:outline-accent';
+const field = 'mt-2 block w-full border border-[#c9c5bd] bg-white px-4 py-3.5 text-base text-ink placeholder:text-[#77736c] transition-colors focus:border-ink focus:outline-none focus-visible:outline-2 focus-visible:outline-accent';
+const label = 'text-[0.8125rem] font-semibold uppercase tracking-[0.1em]';
 ---
 <form
   method="post"
@@ -15,35 +16,35 @@ const field = 'mt-1.5 block w-full rounded-[2px] border border-[#8f887d] bg-whit
   novalidate
 >
   <fieldset>
-    <legend class="text-[0.95rem] font-semibold">Wycena dla</legend>
+    <legend class={label}>Wycena dla</legend>
     <div class="mt-2 grid grid-cols-2 gap-3">
       {[['firma', 'Firmy lub gabinetu'], ['dom', 'Domu lub mieszkania']].map(([v, l]) => (
-        <label class="flex min-h-12 cursor-pointer items-center gap-3 border border-[#8f887d] bg-white px-3.5 py-3 has-[:checked]:border-ink has-[:checked]:bg-sand/60">
+        <label class="flex min-h-13 cursor-pointer items-center gap-3 border border-[#c9c5bd] bg-white px-4 py-3.5 transition-colors has-[:checked]:border-ink has-[:checked]:bg-alt">
           <input type="radio" name="rodzaj" value={v} required checked={defaultType === v} class="h-4 w-4 accent-accent" />
-          <span class="text-[0.95rem] leading-tight">{l}</span>
+          <span class="text-[0.9375rem] leading-tight">{l}</span>
         </label>
       ))}
     </div>
   </fieldset>
 
   <div>
-    <label for={id('zakres')} class="text-[0.95rem] font-semibold">Co chcesz zrobić?</label>
+    <label for={id('zakres')} class={label}>Co chcesz zrobić?</label>
     <textarea id={id('zakres')} name="zakres" rows="3" required maxlength="2000" class={field} placeholder="np. zabudowa 2 gabinetów i recepcji albo kuchnia w kształcie L, ok. 4 m">{topic}</textarea>
   </div>
 
   <div class="grid gap-5 sm:grid-cols-2">
     <div>
-      <label for={id('miejscowosc')} class="text-[0.95rem] font-semibold">Miejscowość</label>
+      <label for={id('miejscowosc')} class={label}>Miejscowość</label>
       <input id={id('miejscowosc')} name="miejscowosc" type="text" required maxlength="100" autocomplete="address-level2" class={field} />
     </div>
     <div>
-      <label for={id('imie')} class="text-[0.95rem] font-semibold">Imię</label>
+      <label for={id('imie')} class={label}>Imię</label>
       <input id={id('imie')} name="imie" type="text" required maxlength="80" autocomplete="given-name" class={field} />
     </div>
   </div>
 
   <div>
-    <label for={id('kontakt')} class="text-[0.95rem] font-semibold">Telefon lub e-mail</label>
+    <label for={id('kontakt')} class={label}>Telefon lub e-mail</label>
     <input id={id('kontakt')} name="kontakt" type="text" required maxlength="120" autocomplete="tel" inputmode="text" aria-describedby={id('kontakt-opis')} class={field} />
     <p id={id('kontakt-opis')} class="mt-1.5 text-sm text-muted">Oddzwonimy albo odpiszemy na podany kontakt.</p>
   </div>
@@ -61,7 +62,7 @@ const field = 'mt-1.5 block w-full rounded-[2px] border border-[#8f887d] bg-whit
   </p>
 
   <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
-    <button type="submit" class="btn btn-primary w-full sm:w-auto">Wyślij zapytanie</button>
+    <button type="submit" class="btn btn-primary w-full sm:w-auto">Wyślij zapytanie <span aria-hidden="true">→</span></button>
     {!isProduction && <p class="text-sm text-muted" role="note">To wersja podglądowa: formularz jeszcze nie wysyła wiadomości.</p>}
   </div>
   <p class="text-sm font-semibold text-accent" role="status" aria-live="polite" data-form-status></p>
