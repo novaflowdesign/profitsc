@@ -11,12 +11,15 @@ const all = (await getCollection('realizacje')).sort((a, b) => a.data.kolejnosc 
 const featured = all.filter((r) => r.data.wyrozniona);
 const hero = featured[0];
 // Siatka pomija zdjęcie z hero, żeby się nie powtarzało.
-const grid = featured.slice(1, 6);
+const grid = featured.slice(1, 4);
 // Kafle „dla firm / dla domu”: drugie ujęcie realizacji, jeśli jest; inaczej okładka innej niż hero.
 const coverFor = (g: 'firma' | 'dom') => {
   const r = all.find((x) => x.data.grupa === g && x.data.zdjecia.length) ?? all.find((x) => x.data.grupa === g && x.id !== hero?.id);
   return r?.data.zdjecia[0]?.src ?? r?.data.okladka;
 };
+
+// Miasto z znacznikiem braku nie jest wyświetlane (brak zostaje w pliku realizacji).
+const city = (m: string) => (m.includes('[DO UZUPEŁNIENIA') ? '' : m);
 
 const kategoriaLabel: Record<string, string> = {
   stomatologia: 'Gabinety', 'gabinet-lekarski': 'Gabinety', salon: 'Salony', recepcja: 'Recepcje', biuro: 'Biura',
@@ -76,7 +79,7 @@ const faq = [
         </div>
       </div>
     </div>
-    {hero && <p class="wrap mt-3 text-right text-[0.8125rem] text-muted md:absolute md:inset-x-0 md:top-5 md:mt-0"><a href={href(`/realizacje/${hero.id}/`)} class="md:bg-dark/75 md:px-3 md:py-1.5 md:text-white md:hover:bg-dark">{hero.data.tytul}, {hero.data.miasto}</a></p>}
+    {hero && <p class="wrap mt-3 text-right text-[0.8125rem] text-muted md:absolute md:inset-x-0 md:top-5 md:mt-0"><a href={href(`/realizacje/${hero.id}/`)} class="md:bg-dark/75 md:px-3 md:py-1.5 md:text-white md:hover:bg-dark">{hero.data.tytul}{city(hero.data.miasto) && `, ${city(hero.data.miasto)}`}</a></p>}
   </section>
 
   <!-- DLA KOGO: firmy pierwsze -->
@@ -125,7 +128,7 @@ const faq = [
             </div>
             <div class="mt-5 flex items-baseline justify-between gap-4">
               <h3 class="text-[1.25rem] font-normal group-hover:text-accent">{r.data.tytul}</h3>
-              <span class="shrink-0 text-[0.8125rem] text-muted">{r.data.miasto}</span>
+              <span class="shrink-0 text-[0.8125rem] text-muted">{city(r.data.miasto)}</span>
             </div>
             {r.data.materialy.length > 0 && <p class="mt-1.5 text-[0.875rem] text-muted">{r.data.materialy.join(' · ')}</p>}
           </a>
