@@ -1,0 +1,209 @@
+---
+import Base from '../layouts/Base.astro';
+import Drawing from '../components/Drawing.astro';
+import Todo from '../components/Todo.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import { company, mainPhone, servicesBusiness, servicesHome } from '../lib/site';
+import { href } from '../lib/url';
+
+// Wyróżnione realizacje z kolekcji pojawią się tu, gdy dostaniemy zdjęcia.
+// Do tego czasu: zaślepki z poglądowym rysunkiem.
+const featured = [
+  { variant: 'gabinet', grupa: 'Dla firm', tytul: 'Gabinet stomatologiczny', label: 'zabudowa gabinetu stomatologicznego' },
+  { variant: 'kuchnia', grupa: 'Dla domu', tytul: 'Kuchnia na wymiar', label: 'kuchnia z zabudową do sufitu' },
+  { variant: 'recepcja', grupa: 'Dla firm', tytul: 'Lada recepcyjna', label: 'recepcja przychodni lub salonu' },
+] as const;
+
+const references = [
+  'Hotel Novotel Katowice', 'Hotel Ostaniec, Podlesice', 'Wisła Kraków S.A.', 'Tauron Dystrybucja, Trzebinia',
+  'Zatorland', 'Urząd Miasta Chrzanów', 'Starostwo Powiatowe w Chrzanowie', 'Urząd Miejski w Libiążu',
+  'Zespół Szkół KSW w Libiążu', 'Ocynkownia Śląsk', 'Apteka Rodzinna', 'PPHU Grass, Zabierzów',
+];
+
+const quotes = [
+  { text: 'Meble cechują się wysoką jakością i estetyką oraz funkcjonalnością. Montaż przebiegł bardzo profesjonalnie.', who: 'Bartosz Gil', org: 'Gabinet Stomatologii Estetycznej' },
+  { text: 'Firma reagowała szybko i elastycznie na wszystkie nasze sugestie i oczekiwania. Prace zostały wykonane sprawnie i terminowo.', who: 'Jolanta Koclęga', org: 'BODEKO Hotele' },
+];
+
+const steps = [
+  { n: '01', t: 'Rozmowa i pomiar', d: 'Mówisz, czego potrzebujesz. Przyjeżdżamy na miejsce i mierzymy.', todo: '' },
+  { n: '02', t: 'Projekt i wycena', d: 'Dostajesz projekt z materiałami i okuciami oraz wycenę.', todo: 'czy projekt 3D, czy płatny' },
+  { n: '03', t: 'Produkcja', d: 'Wykonujemy meble według zatwierdzonego projektu.', todo: 'potwierdzić: własny zakład przy Fabrycznej?' },
+  { n: '04', t: 'Montaż i serwis', d: 'Montujemy i regulujemy na miejscu.', todo: 'co obejmuje serwis po montażu' },
+];
+
+const faq = [
+  { q: 'Ile kosztują meble na wymiar?', a: 'Cena zależy od wymiarów, materiału frontów i blatów, okuć (np. ciche domyki, szuflady na pełny wysuw), oświetlenia, liczby nietypowych elementów oraz miejsca montażu. Dokładną wycenę przygotowujemy po pomiarze i wyborze materiałów.', todo: 'orientacyjne ceny „od” albo informacja, czy pomiar i projekt są płatne' },
+  { q: 'Ile trwa realizacja?', a: '', todo: 'typowy czas: kuchnia, szafa, cały gabinet, od akceptacji projektu do montażu' },
+  { q: 'Czy możecie pracować, gdy gabinet przyjmuje pacjentów?', a: '', todo: 'montaż po godzinach, w weekend, etapami' },
+  { q: 'Jaką dajecie gwarancję?', a: '', todo: 'okres gwarancji i co obejmuje, serwis po montażu' },
+  { q: 'Gdzie dojeżdżacie?', a: `${company.serviceArea.charAt(0).toUpperCase()}${company.serviceArea.slice(1)}.`, todo: 'koszt dojazdu i od jakiej wielkości zlecenia jedziecie dalej' },
+  { q: 'Jak wygląda płatność? Czy wystawiacie fakturę?', a: '', todo: 'zaliczka, etapy płatności, faktura VAT' },
+];
+
+const pageSchema = [{
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Meble na wymiar dla gabinetów, firm i domów – Profit S.C. Chrzanów',
+  about: { '@id': new URL(`${import.meta.env.BASE_URL}#firma`, Astro.site).href },
+}];
+---
+<Base
+  title="Meble na wymiar Chrzanów: gabinety, firmy i domy | Profit S.C."
+  description="Producent mebli na wymiar z Chrzanowa. Zabudowy gabinetów stomatologicznych i lekarskich, recepcje, biura i hotele oraz kuchnie i szafy. Pomiar, projekt, produkcja i montaż."
+  schema={pageSchema}
+>
+  <!-- HERO: zdjęcie na całą szerokość, tekst pod spodem na pełnym tle -->
+  <section aria-labelledby="h1">
+    <Drawing variant="gabinet" fit="contain" label="najlepsza realizacja gabinetu" class="aspect-[4/3] w-full md:aspect-auto md:h-[56vh] md:min-h-[26rem] md:max-h-[42rem]" />
+    <div class="wrap grid gap-6 pt-7 pb-14 md:grid-cols-12 md:gap-10 md:pt-12 md:pb-24">
+      <div class="md:col-span-8">
+        <p class="eyebrow">Producent mebli · Chrzanów · od {company.foundingYear} r.</p>
+        <h1 id="h1" class="mt-3 text-[2.5rem] sm:text-6xl lg:text-[5.25rem]">Meble na wymiar dla&nbsp;gabinetów, firm i&nbsp;domów</h1>
+      </div>
+      <div class="flex flex-col justify-end gap-6 md:col-span-4">
+        <p class="text-[1.0625rem] leading-relaxed text-muted md:text-lg">Projektujemy, produkujemy i montujemy. Jeden wykonawca od pomiaru do ostatniej regulacji zawiasów.</p>
+        <div class="flex flex-col gap-3">
+          <a href={href('/kontakt/#wycena')} class="btn btn-primary">Poproś o wycenę</a>
+          <a href={`tel:${mainPhone.tel}`} data-track="phone" class="btn btn-ghost">Zadzwoń: {mainPhone.display}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DWIE ŚCIEŻKI: firmy pierwsze -->
+  <section aria-labelledby="dla-kogo" class="border-y border-line">
+    <h2 id="dla-kogo" class="sr-only">Dla kogo pracujemy</h2>
+    <div class="wrap grid md:grid-cols-2">
+      <div class="py-12 md:border-r md:border-line md:py-16 md:pr-12" data-reveal>
+        <p class="eyebrow">Dla firm</p>
+        <h3 class="mt-3 text-4xl md:text-5xl">Gabinety, salony, biura i&nbsp;hotele</h3>
+        <p class="mt-5 max-w-prose text-muted">Zabudowy, które łatwo utrzymać w czystości i które znoszą codzienną dezynfekcję. Jeden wykonawca, jeden termin, faktura. <Todo note="potwierdzić: montaż poza godzinami przyjęć, atesty materiałów" /></p>
+        <ul class="mt-8 divide-y divide-line border-y border-line">
+          {servicesBusiness.map((s) => (
+            <li><a href={href(s.path)} class="arrow-link w-full justify-between py-3.5">{s.label}<span aria-hidden="true">→</span></a></li>
+          ))}
+        </ul>
+      </div>
+      <div class="border-t border-line py-12 md:border-t-0 md:py-16 md:pl-12" data-reveal>
+        <p class="eyebrow">Dla domu</p>
+        <h3 class="mt-3 text-4xl md:text-5xl">Kuchnie, szafy i&nbsp;łazienki</h3>
+        <p class="mt-5 max-w-prose text-muted">Meble dopasowane do ścian, które nie zawsze są proste, i do tego, jak naprawdę mieszkasz. Wycenę dostajesz przed decyzją, a pomiar, produkcję i montaż robi ta sama firma.</p>
+        <ul class="mt-8 divide-y divide-line border-y border-line">
+          {servicesHome.map((s) => (
+            <li><a href={href(s.path)} class="arrow-link w-full justify-between py-3.5">{s.label}<span aria-hidden="true">→</span></a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- REALIZACJE: naprzemiennie zdjęcie i opis projektu -->
+  <section aria-labelledby="realizacje" class="wrap pt-20 md:pt-28">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <h2 id="realizacje" class="text-5xl md:text-6xl">Wybrane realizacje</h2>
+      <a href={href('/realizacje/')} class="arrow-link">Wszystkie realizacje <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="mt-12 space-y-20 md:mt-16 md:space-y-28">
+      {featured.map((p, i) => (
+        <article class="grid items-center gap-8 md:grid-cols-12 md:gap-12" data-reveal>
+          <Drawing variant={p.variant} label={p.label} class={`aspect-[4/3] md:col-span-7 ${i % 2 ? 'md:order-2' : ''}`} />
+          <div class={`md:col-span-5 ${i % 2 ? 'md:order-1' : ''}`}>
+            <p class="eyebrow">{p.grupa} · <Todo note="miasto, rok" /></p>
+            <h3 class="mt-3 text-4xl">{p.tytul}</h3>
+            <dl class="mt-6 grid gap-4 text-[0.98rem]">
+              <div><dt class="font-semibold">Potrzeba</dt><dd class="text-muted"><Todo /></dd></div>
+              <div><dt class="font-semibold">Rozwiązanie</dt><dd class="text-muted"><Todo /></dd></div>
+              <div><dt class="font-semibold">Materiały</dt><dd class="text-muted"><Todo /></dd></div>
+              <div><dt class="font-semibold">Czas</dt><dd class="text-muted"><Todo /></dd></div>
+            </dl>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- ZAUFANIE: referencje i opinie -->
+  <section aria-labelledby="zaufanie" class="mt-24 bg-sand/60 py-20 md:mt-32 md:py-28">
+    <div class="wrap grid gap-14 md:grid-cols-12">
+      <div class="md:col-span-5" data-reveal>
+        <h2 id="zaufanie" class="text-5xl md:text-6xl">Pracowaliśmy dla</h2>
+        <p class="mt-5 text-muted">Hotele, instytucje, szkoły, apteki i gabinety. Wybrane firmy, które wystawiły nam referencje. <Todo note="potwierdzić aktualność listy" /></p>
+        <p class="mt-8">
+          <a href={company.googleProfile} class="arrow-link" rel="noopener">
+            {company.googleRating.value}&nbsp;/&nbsp;5 z {company.googleRating.count} opinii w Google <span aria-hidden="true">→</span>
+          </a>
+          <span class="block text-sm text-muted">stan: {company.googleRating.asOf}</span>
+        </p>
+      </div>
+      <div class="md:col-span-7" data-reveal>
+        <ul class="grid grid-cols-1 border-t border-line text-[0.98rem] sm:grid-cols-2 md:text-base">
+          {references.map((r) => <li class="border-b border-line py-2.5 sm:py-3 sm:odd:pr-6">{r}</li>)}
+        </ul>
+        <div class="mt-12 grid gap-10 md:grid-cols-2">
+          {quotes.map((q) => (
+            <figure>
+              <blockquote class="font-serif text-2xl leading-snug">„{q.text}”</blockquote>
+              <figcaption class="mt-4 text-[0.95rem]"><span class="font-semibold">{q.who}</span><span class="text-muted">, {q.org}</span></figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCES I PYTANIA -->
+  <section aria-labelledby="jak" class="wrap pt-20 md:pt-28">
+    <h2 id="jak" class="max-w-3xl text-5xl md:text-6xl">Jak pracujemy</h2>
+    <ol class="mt-12 grid gap-10 border-t border-line pt-10 sm:grid-cols-2 lg:grid-cols-4">
+      {steps.map((s) => (
+        <li data-reveal>
+          <span class="font-serif text-3xl text-accent" aria-hidden="true">{s.n}</span>
+          <h3 class="mt-2 font-sans text-lg font-semibold">{s.t}</h3>
+          <p class="mt-2 text-muted">{s.d}{s.todo && <> <Todo note={s.todo} /></>}</p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="mt-20 grid gap-10 md:grid-cols-12">
+      <h2 class="text-4xl md:col-span-4 md:text-5xl">Najczęstsze pytania</h2>
+      <div class="md:col-span-8">
+        {faq.map((f) => (
+          <details class="group border-b border-line first:border-t">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+              {f.q}
+              <span aria-hidden="true" class="text-2xl font-normal transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <div class="max-w-prose pb-6 text-muted">
+              {f.a && <p>{f.a}</p>}
+              {f.todo && <p class={f.a ? 'mt-2' : ''}><Todo note={f.todo} /></p>}
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- WYCENA -->
+  <section aria-labelledby="wycena-h" class="wrap pt-24 md:pt-32" id="wycena">
+    <div class="grid gap-12 border-t border-ink pt-12 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <h2 id="wycena-h" class="text-5xl md:text-6xl">Opowiedz, co chcesz zrobić</h2>
+        <p class="mt-5 text-lg text-muted">Wystarczy kilka zdań. Zadzwonimy, dopytamy o szczegóły i umówimy pomiar. <Todo note="czas odpowiedzi" /></p>
+        <div class="mt-10 space-y-2">
+          <p class="eyebrow">Wolisz zadzwonić?</p>
+          <a href={`tel:${mainPhone.tel}`} data-track="phone" class="block font-serif text-4xl">{mainPhone.display}</a>
+          <p class="text-muted">{company.street}, {company.postalCode} {company.city}</p>
+        </div>
+        <div class="mt-10 border-l-2 border-accent pl-5">
+          <p class="font-serif text-3xl">{company.googleRating.value}&nbsp;/&nbsp;5</p>
+          <p class="text-muted">{company.googleRating.count} opinii w Google · <a class="link" href={company.googleProfile} rel="noopener">przeczytaj</a></p>
+          <p class="mt-3 text-muted">Gwarancja: <Todo note="okres i zakres" /></p>
+        </div>
+      </div>
+      <div class="md:col-span-7">
+        <QuoteForm idPrefix="home" />
+      </div>
+    </div>
+  </section>
+</Base>

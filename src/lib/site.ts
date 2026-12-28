@@ -1,0 +1,53 @@
+// Dane firmy w jednym miejscu (NAP musi być identyczne z Profilem Firmy w Google).
+// Fakty oznaczone `confirm: true` pochodzą ze starej strony i czekają na potwierdzenie klienta.
+
+export const isProduction = import.meta.env.PUBLIC_TARGET === 'production';
+
+export const company = {
+  name: 'Profit S.C.',
+  legalName: 'PROFIT S.C. Mirosław Klimek, Robert Kulczyk', // confirm
+  tagline: 'Producent mebli',
+  foundingYear: 2001, // confirm
+  nip: '6282005938', // confirm
+  regon: '356314990', // confirm
+  street: 'ul. Fabryczna 20g',
+  postalCode: '32-500',
+  city: 'Chrzanów',
+  region: 'małopolskie',
+  geo: null as null | { lat: number; lng: number }, // [DO UZUPEŁNIENIA] z Profilu Firmy
+  email: 'projektyprofitsc@gmail.com',
+  phones: [
+    { display: '605 090 322', tel: '+48605090322', label: 'główny' },
+    { display: '605 999 919', tel: '+48605999919', label: '' },
+    { display: '724 244 242', tel: '+48724244242', label: '' },
+  ],
+  hours: null as null | string, // [DO UZUPEŁNIENIA] pełne godziny (Profil Google: zamknięcie 15:00)
+  googleProfile: 'https://share.google/pfDdHW6dVXSJTQdFx',
+  googleRating: { value: '4,6', count: 37, asOf: 'grudzień 2026' },
+  serviceArea: 'Chrzanów i okolice (ok. 50 km), a przy zleceniach dla firm cała Polska',
+};
+
+export const mainPhone = company.phones[0];
+
+export const nav = [
+  { label: 'Dla firm', path: '/meble-dla-firm/' },
+  { label: 'Dla domu', path: '/dla-domu/' },
+  { label: 'Realizacje', path: '/realizacje/' },
+  { label: 'O firmie', path: '/o-firmie/' },
+  { label: 'Kontakt', path: '/kontakt/' },
+];
+
+export const servicesBusiness = [
+  { label: 'Gabinety stomatologiczne', path: '/meble-do-gabinetu-stomatologicznego/' },
+  { label: 'Gabinety lekarskie i przychodnie', path: '/meble-do-gabinetu-lekarskiego/' },
+  { label: 'Salony kosmetyczne', path: '/meble-do-salonu-kosmetycznego/' },
+  { label: 'Lady recepcyjne', path: '/lady-recepcyjne/' },
+  { label: 'Biura', path: '/meble-biurowe-na-wymiar/' },
+  { label: 'Hotele, szkoły i urzędy', path: '/meble-hotelowe-i-dla-instytucji/' },
+];
+
+export const servicesHome = [
+  { label: 'Kuchnie', path: '/kuchnie-na-wymiar/' },
+  { label: 'Szafy i garderoby', path: '/szafy-i-garderoby/' },
+  { label: 'Meble łazienkowe', path: '/meble-lazienkowe-na-wymiar/' },
+];

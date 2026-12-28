@@ -1,0 +1,12 @@
+---
+// Znak PROFIT: cztery kwadraty (pomarańcz, niebieski, biały, czerwony), zaokrąglone zewnętrzne narożniki.
+// Odrysowany z rastra klienta; kolory: #F9B233 #009FE3 #FFFFFF #E30613.
+interface Props { class?: string; title?: string }
+const { class: cls = '', title } = Astro.props;
+---
+<svg viewBox="0 0 91 91" class={cls} role={title ? 'img' : undefined} aria-hidden={title ? undefined : 'true'} aria-label={title}>
+  <path d="M7 0H40V40H0V7A7 7 0 0 1 7 0Z" fill="#F9B233" />
+  <rect x="51" y="0" width="40" height="40" fill="#009FE3" />
+  <rect x="0.75" y="51.75" width="38.5" height="38.5" fill="#FFFFFF" stroke="#CFC7BA" stroke-width="1.5" />
+  <path d="M51 51H91V84A7 7 0 0 1 84 91H51Z" fill="#E30613" />
+</svg>

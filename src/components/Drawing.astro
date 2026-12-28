@@ -1,0 +1,48 @@
+---
+import Todo from './Todo.astro';
+// Zaślepka zdjęcia: poglądowy rysunek techniczny (NIE realizacja). Zostanie zastąpiony zdjęciem.
+interface Props { variant?: 'gabinet' | 'kuchnia' | 'recepcja'; class?: string; label: string; fit?: 'cover' | 'contain' }
+const { variant = 'gabinet', class: cls = '', label, fit = 'cover' } = Astro.props;
+const gid = `siatka-${Math.random().toString(36).slice(2, 8)}`;
+---
+<figure class={`relative overflow-hidden bg-sand ${cls}`}>
+  <svg viewBox="0 0 800 500" preserveAspectRatio={fit === 'cover' ? 'xMidYMid slice' : 'xMidYMid meet'} class="absolute inset-0 h-full w-full text-[#9a9184]" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25">
+    <defs><pattern id={gid} width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" stroke-width=".5" /></pattern></defs>
+    <rect x="-1600" y="-800" width="4000" height="2100" fill={`url(#${gid})`} stroke="none" opacity=".35" />
+    <line x1="60" y1="430" x2="740" y2="430" stroke-width="1.5" />
+    {variant === 'gabinet' && (
+      <g>
+        <rect x="120" y="280" width="560" height="150" />
+        <rect x="112" y="268" width="576" height="12" />
+        {[120, 260, 400, 540].map((x) => <g><rect x={x + 8} y="290" width="124" height="60" /><rect x={x + 8} y="358" width="124" height="64" /><line x1={x + 50} y1="300" x2={x + 90} y2="300" /><line x1={x + 50} y1="368" x2={x + 90} y2="368" /></g>)}
+        <ellipse cx="470" cy="274" rx="46" ry="4" />
+        <rect x="120" y="90" width="560" height="110" />
+        {[120, 260, 400, 540].map((x) => <rect x={x + 8} y="98" width="124" height="94" />)}
+        <path d="M120 470 H680 M120 462 V478 M680 462 V478" stroke-width=".75" />
+      </g>
+    )}
+    {variant === 'kuchnia' && (
+      <g>
+        <rect x="90" y="70" width="150" height="360" />
+        <rect x="98" y="78" width="134" height="200" /><rect x="98" y="286" width="134" height="136" />
+        <rect x="240" y="290" width="470" height="140" /><rect x="236" y="278" width="478" height="12" />
+        {[240, 360, 480, 600].map((x) => <g><rect x={x + 6} y="298" width="108" height="124" /><line x1={x + 40} y1="308" x2={x + 80} y2="308" /></g>)}
+        <rect x="240" y="90" width="470" height="120" />
+        {[240, 360, 480, 600].map((x) => <rect x={x + 6} y="98" width="108" height="104" />)}
+        <path d="M90 470 H710 M90 462 V478 M710 462 V478" stroke-width=".75" />
+      </g>
+    )}
+    {variant === 'recepcja' && (
+      <g>
+        <path d="M150 430 V250 H650 V430" /><rect x="140" y="236" width="520" height="14" />
+        <rect x="150" y="180" width="500" height="56" /><line x1="150" y1="205" x2="650" y2="205" stroke-width=".75" />
+        {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => <line x1={180 + i * 50} y1="262" x2={180 + i * 50} y2="420" stroke-width=".75" />)}
+        <path d="M150 470 H650 M150 462 V478 M650 462 V478" stroke-width=".75" />
+      </g>
+    )}
+  </svg>
+  <figcaption class="absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] bg-paper/90 px-2.5 py-1.5 text-[0.8125rem] leading-snug text-muted">
+    Rysunek poglądowy · {label} <Todo note="zdjęcie" />
+  </figcaption>
+</figure>
+

@@ -1,0 +1,96 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileBar from '../components/MobileBar.astro';
+import { company, isProduction } from '../lib/site';
+import { href } from '../lib/url';
+import manropeUrl from '../assets/fonts/Manrope-normal-latin.woff2?url';
+import serifUrl from '../assets/fonts/InstrumentSerif-normal-latin.woff2?url';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Dodatkowe obiekty JSON-LD dla tej strony. */
+  schema?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+const { title, description, schema = [], noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const robots = !isProduction || noindex ? 'noindex, nofollow' : 'index, follow';
+const siteUrl = new URL(import.meta.env.BASE_URL, Astro.site).href;
+
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'HomeAndConstructionBusiness',
+  '@id': `${siteUrl}#firma`,
+  name: company.name,
+  description: 'Producent mebli na wymiar z Chrzanowa: gabinety stomatologiczne i lekarskie, salony, biura, hotele oraz kuchnie i szafy.',
+  url: siteUrl,
+  telephone: company.phones[0].tel,
+  email: company.email,
+  foundingDate: String(company.foundingYear),
+  vatID: `PL${company.nip}`,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: company.street.replace(/^ul\.\s*/, 'ul. '),
+    postalCode: company.postalCode,
+    addressLocality: company.city,
+    addressRegion: company.region,
+    addressCountry: 'PL',
+  },
+  areaServed: [
+    { '@type': 'City', name: 'Chrzanów' },
+    { '@type': 'AdministrativeArea', name: 'małopolskie' },
+    { '@type': 'AdministrativeArea', name: 'śląskie' },
+    { '@type': 'Country', name: 'Polska' },
+  ],
+  sameAs: [company.googleProfile],
+};
+const jsonLd = [business, ...schema];
+---
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={href('/favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={href('/favicon-32.png')} sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href={href('/apple-touch-icon.png')} />
+    <meta name="theme-color" content="#faf8f5" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:site_name" content={company.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <link rel="preload" href={manropeUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={serifUrl} as="font" type="font/woff2" crossorigin />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body class="min-h-dvh antialiased">
+    <a href="#tresc" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-paper">Przejdź do treści</a>
+    <Header />
+    <main id="tresc">
+      <slot />
+    </main>
+    <Footer />
+    <MobileBar />
+    <script>
+      const els = document.querySelectorAll('[data-reveal]');
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
+        }, { rootMargin: '0px 0px -10% 0px' });
+        els.forEach((el) => io.observe(el));
+      } else {
+        els.forEach((el) => el.classList.add('is-visible'));
+      }
+    </script>
+  </body>
+</html>

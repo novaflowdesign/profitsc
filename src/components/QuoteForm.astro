@@ -1,0 +1,90 @@
+---
+import { isProduction } from '../lib/site';
+import { href } from '../lib/url';
+interface Props { defaultType?: 'firma' | 'dom'; topic?: string; idPrefix?: string }
+const { defaultType, topic = '', idPrefix = 'f' } = Astro.props;
+const id = (n: string) => `${idPrefix}-${n}`;
+const field = 'mt-1.5 block w-full rounded-[2px] border border-[#8f887d] bg-white px-3.5 py-3 text-base text-ink placeholder:text-[#6f6a62] focus:border-ink focus:outline-none focus-visible:outline-2 focus-visible:outline-accent';
+---
+<form
+  method="post"
+  action={isProduction ? href('/formularz.php') : '#'}
+  class="grid gap-5"
+  data-quote-form
+  data-preview={isProduction ? undefined : 'true'}
+  novalidate
+>
+  <fieldset>
+    <legend class="text-[0.95rem] font-semibold">Wycena dla</legend>
+    <div class="mt-2 grid grid-cols-2 gap-3">
+      {[['firma', 'Firmy lub gabinetu'], ['dom', 'Domu lub mieszkania']].map(([v, l]) => (
+        <label class="flex min-h-12 cursor-pointer items-center gap-3 border border-[#8f887d] bg-white px-3.5 py-3 has-[:checked]:border-ink has-[:checked]:bg-sand/60">
+          <input type="radio" name="rodzaj" value={v} required checked={defaultType === v} class="h-4 w-4 accent-accent" />
+          <span class="text-[0.95rem] leading-tight">{l}</span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+
+  <div>
+    <label for={id('zakres')} class="text-[0.95rem] font-semibold">Co chcesz zrobić?</label>
+    <textarea id={id('zakres')} name="zakres" rows="3" required maxlength="2000" class={field} placeholder="np. zabudowa 2 gabinetów i recepcji albo kuchnia w kształcie L, ok. 4 m">{topic}</textarea>
+  </div>
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <label for={id('miejscowosc')} class="text-[0.95rem] font-semibold">Miejscowość</label>
+      <input id={id('miejscowosc')} name="miejscowosc" type="text" required maxlength="100" autocomplete="address-level2" class={field} />
+    </div>
+    <div>
+      <label for={id('imie')} class="text-[0.95rem] font-semibold">Imię</label>
+      <input id={id('imie')} name="imie" type="text" required maxlength="80" autocomplete="given-name" class={field} />
+    </div>
+  </div>
+
+  <div>
+    <label for={id('kontakt')} class="text-[0.95rem] font-semibold">Telefon lub e-mail</label>
+    <input id={id('kontakt')} name="kontakt" type="text" required maxlength="120" autocomplete="tel" inputmode="text" aria-describedby={id('kontakt-opis')} class={field} />
+    <p id={id('kontakt-opis')} class="mt-1.5 text-sm text-muted">Oddzwonimy albo odpiszemy na podany kontakt.</p>
+  </div>
+
+  <!-- Pułapka na boty: niewidoczna dla ludzi. -->
+  <div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+    <label for={id('www')}>Nie wypełniaj tego pola</label>
+    <input id={id('www')} name="www" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+  <input type="hidden" name="t" value="" data-form-time />
+
+  <p class="text-sm leading-relaxed text-muted">
+    Dane z formularza wykorzystamy tylko do odpowiedzi na zapytanie i przygotowania wyceny. Administratorem jest Profit S.C., Chrzanów.
+    Szczegóły: <a class="link" href={href('/polityka-prywatnosci/')}>polityka prywatności</a>.
+  </p>
+
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+    <button type="submit" class="btn btn-primary w-full sm:w-auto">Wyślij zapytanie</button>
+    {!isProduction && <p class="text-sm text-muted" role="note">To wersja podglądowa: formularz jeszcze nie wysyła wiadomości.</p>}
+  </div>
+  <p class="text-sm font-semibold text-accent" role="status" aria-live="polite" data-form-status></p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-quote-form]').forEach((form) => {
+    const t = form.querySelector<HTMLInputElement>('[data-form-time]');
+    if (t) t.value = String(Math.floor(Date.now() / 1000));
+    const status = form.querySelector<HTMLElement>('[data-form-status]');
+    form.addEventListener('submit', (e) => {
+      const invalid = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]')].find((el) => !el.checkValidity());
+      if (invalid) {
+        e.preventDefault();
+        if (status) status.textContent = 'Uzupełnij zaznaczone pola: rodzaj, zakres, miejscowość, imię i kontakt.';
+        invalid.setAttribute('aria-invalid', 'true');
+        invalid.focus();
+        return;
+      }
+      if (form.dataset.preview) {
+        e.preventDefault();
+        if (status) status.textContent = 'Wersja podglądowa: wiadomość nie została wysłana. Zadzwoń: 605 090 322.';
+      }
+    });
+  });
+</script>

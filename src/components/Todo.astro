@@ -1,0 +1,6 @@
+---
+// Widoczny znacznik braku. Build produkcyjny wywraca się, jeśli zostanie w dist/.
+interface Props { note?: string }
+const { note } = Astro.props;
+---
+<mark class="todo">[DO UZUPEŁNIENIA{note ? `: ${note}` : ''}]</mark>

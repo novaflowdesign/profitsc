@@ -1,0 +1,21 @@
+# Materiały i notatki o kliencie: nigdy do repo
+BRIEF.md
+materialy/
+notatki/
+*.local.md
+
+# Sekrety
+.env
+.env.*
+!.env.example
+config.php
+formularz-config.php
+*.secret.*
+
+# Build
+node_modules/
+dist/
+.astro/
+*.zip
+.DS_Store
+screenshots/
