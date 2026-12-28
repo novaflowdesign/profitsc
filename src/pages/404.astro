@@ -10,7 +10,7 @@ import { mainPhone } from '../lib/site';
     <p class="mt-6 max-w-prose text-lg text-muted">Strona przechodzi przebudowę. Zacznij od strony głównej albo zadzwoń, chętnie pomożemy.</p>
     <div class="mt-10 flex flex-col gap-3 sm:flex-row">
       <a class="btn btn-primary" href={href('/')}>Strona główna</a>
-      <a class="btn btn-ghost" href={`tel:${mainPhone.tel}`} data-track="phone">Zadzwoń: {mainPhone.display}</a>
+      <a class="btn btn-ghost btn-noarrow" href={`tel:${mainPhone.tel}`} data-track="phone">Zadzwoń: {mainPhone.display}</a>
     </div>
   </section>
 </Base>

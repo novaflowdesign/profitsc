@@ -67,12 +67,12 @@ const faq = [
     />
     <div class="wrap md:absolute md:inset-x-0 md:bottom-0">
       <div class="relative bg-white pt-8 pb-10 md:-mb-px md:max-w-[40rem] md:px-12 md:pt-12 md:pb-12">
-        <p class="eyebrow"><span class="hidden sm:inline">Producent mebli ·&nbsp;</span>Chrzanów · od {company.foundingYear} r.</p>
+        <p class="eyebrow"><span><span class="hidden sm:inline">Producent mebli · </span>Chrzanów · od {company.foundingYear} r.</span></p>
         <h1 id="h1" class="h-display mt-5">Meble na wymiar dla gabinetów, firm i&nbsp;domów</h1>
         <p class="lead mt-5 max-w-[32rem]">Projektujemy, produkujemy i montujemy. Jeden wykonawca od pomiaru do ostatniej regulacji.</p>
         <div class="mt-8 flex flex-col gap-3 sm:flex-row">
           <a href={href('/kontakt/#wycena')} class="btn btn-primary">Poproś o wycenę</a>
-          <a href={`tel:${mainPhone.tel}`} data-track="phone" class="btn btn-ghost">{mainPhone.display}</a>
+          <a href={`tel:${mainPhone.tel}`} data-track="phone" class="btn btn-ghost btn-noarrow">{mainPhone.display}</a>
         </div>
       </div>
     </div>
