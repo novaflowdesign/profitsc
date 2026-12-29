@@ -1,4 +1,5 @@
 ---
+import CallButton from '../../components/CallButton.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
@@ -6,7 +7,6 @@ import QuoteSection from '../../components/QuoteSection.astro';
 import { breadcrumbSchema } from '../../lib/schema';
 import { readingMinutes } from '../../lib/read';
 import { services } from '../../lib/services';
-import { mainPhone } from '../../lib/site';
 import { href } from '../../lib/url';
 
 export async function getStaticPaths() {
@@ -59,7 +59,7 @@ const article = {
           <p class="mt-4 text-[1.375rem] font-light leading-snug">Planujesz takie meble? Opisz krótko, co chcesz zrobić.</p>
           <div class="mt-6 flex flex-col gap-3">
             <a href="#wycena" class="btn btn-primary">Poproś o wycenę</a>
-            <a href={`tel:${mainPhone.tel}`} data-track="phone" class="btn btn-ghost btn-noarrow">{mainPhone.display}</a>
+            <CallButton />
           </div>
           <a href={href(d.usluga)} class="more mt-7">{serviceLabel} <span aria-hidden="true">→</span></a>
         </div>

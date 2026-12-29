@@ -1,7 +1,7 @@
 ---
+import CallButton from '../components/CallButton.astro';
 import Base from '../layouts/Base.astro';
 import { href } from '../lib/url';
-import { mainPhone } from '../lib/site';
 ---
 <Base title="Nie znaleziono strony | Profit S.C." description="Ta strona nie istnieje albo została przeniesiona." noindex>
   <section class="wrap py-24 md:py-32">
@@ -10,7 +10,7 @@ import { mainPhone } from '../lib/site';
     <p class="mt-6 max-w-prose text-lg text-muted">Strona przechodzi przebudowę. Zacznij od strony głównej albo zadzwoń, chętnie pomożemy.</p>
     <div class="mt-10 flex flex-col gap-3 sm:flex-row">
       <a class="btn btn-primary" href={href('/')}>Strona główna</a>
-      <a class="btn btn-ghost btn-noarrow" href={`tel:${mainPhone.tel}`} data-track="phone">Zadzwoń: {mainPhone.display}</a>
+      <CallButton />
     </div>
   </section>
 </Base>

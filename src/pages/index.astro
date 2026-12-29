@@ -1,4 +1,5 @@
 ---
+import CallButton from '../components/CallButton.astro';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
@@ -7,7 +8,7 @@ import RealizacjaCard from '../components/RealizacjaCard.astro';
 import Steps from '../components/Steps.astro';
 import FaqList from '../components/FaqList.astro';
 import QuoteSection from '../components/QuoteSection.astro';
-import { company, mainPhone, servicesBusiness, servicesHome } from '../lib/site';
+import { company, servicesBusiness, servicesHome } from '../lib/site';
 import { references, quotes } from '../lib/services';
 import { city } from '../lib/text';
 import { href } from '../lib/url';
@@ -53,9 +54,9 @@ const faq = [
         <p class="eyebrow"><span><span class="hidden sm:inline">Producent mebli · </span>Chrzanów · od {company.foundingYear} r.</span></p>
         <h1 id="h1" class="h-display mt-5">Meble na wymiar dla gabinetów, firm i&nbsp;domów</h1>
         <p class="lead mt-5 max-w-[32rem]">Projektujemy, produkujemy i montujemy. Jeden wykonawca od pomiaru do ostatniej regulacji.</p>
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <div class="mt-8 hidden gap-3 md:flex">
           <a href={href('/kontakt/#wycena')} class="btn btn-primary">Poproś o wycenę</a>
-          <a href={`tel:${mainPhone.tel}`} data-track="phone" class="btn btn-ghost btn-noarrow">{mainPhone.display}</a>
+          <CallButton />
         </div>
       </div>
     </div>
