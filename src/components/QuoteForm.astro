@@ -1,8 +1,8 @@
 ---
 import { isProduction } from '../lib/site';
 import { href } from '../lib/url';
-interface Props { defaultType?: 'firma' | 'dom'; topic?: string; idPrefix?: string }
-const { defaultType, topic = '', idPrefix = 'f' } = Astro.props;
+interface Props { defaultType?: 'firma' | 'dom'; topic?: string; idPrefix?: string; source?: string }
+const { defaultType, topic = '', idPrefix = 'f', source = '' } = Astro.props;
 const id = (n: string) => `${idPrefix}-${n}`;
 const field = 'mt-2 block w-full border border-[#c9c5bd] bg-white px-4 py-3.5 text-base text-ink placeholder:text-[#77736c] transition-colors focus:border-ink focus:outline-none focus-visible:outline-2 focus-visible:outline-accent';
 const label = 'text-[0.8125rem] font-semibold uppercase tracking-[0.1em]';
@@ -13,8 +13,10 @@ const label = 'text-[0.8125rem] font-semibold uppercase tracking-[0.1em]';
   class="grid gap-5"
   data-quote-form
   data-preview={isProduction ? undefined : 'true'}
+  data-altcha={href('/altcha.php')}
   novalidate
 >
+  <noscript><p class="bg-alt p-4 text-sm">Formularz wymaga włączonego JavaScriptu. Zadzwoń: <a class="link" href="tel:+48605090322">605 090 322</a> albo napisz: <a class="link" href="mailto:projektyprofitsc@gmail.com">projektyprofitsc@gmail.com</a>.</p></noscript>
   <fieldset>
     <legend class={label}>Wycena dla</legend>
     <div class="mt-2 grid grid-cols-2 gap-3">
@@ -55,6 +57,8 @@ const label = 'text-[0.8125rem] font-semibold uppercase tracking-[0.1em]';
     <input id={id('www')} name="www" type="text" tabindex="-1" autocomplete="off" />
   </div>
   <input type="hidden" name="t" value="" data-form-time />
+  <input type="hidden" name="altcha" value="" data-altcha-payload />
+  <input type="hidden" name="strona" value={source || Astro.url.pathname} />
 
   <p class="text-sm leading-relaxed text-muted">
     Dane z formularza wykorzystamy tylko do odpowiedzi na zapytanie i przygotowania wyceny. Administratorem jest Profit S.C., Chrzanów.
@@ -69,23 +73,74 @@ const label = 'text-[0.8125rem] font-semibold uppercase tracking-[0.1em]';
 </form>
 
 <script>
+  // ALTCHA: przeglądarka rozwiązuje w tle zadanie obliczeniowe (bez cookies, bez zewnętrznych usług).
+  type Challenge = { algorithm: string; challenge: string; maxnumber: number; salt: string; signature: string };
+  const hex = (b: ArrayBuffer) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+  async function solve(c: Challenge): Promise<number | null> {
+    const enc = new TextEncoder();
+    const chunk = 500;
+    for (let start = 0; start <= c.maxnumber; start += chunk) {
+      const nums = Array.from({ length: Math.min(chunk, c.maxnumber - start + 1) }, (_, i) => start + i);
+      const hashes = await Promise.all(nums.map((n) => crypto.subtle.digest('SHA-256', enc.encode(c.salt + n))));
+      const i = hashes.findIndex((h) => hex(h) === c.challenge);
+      if (i >= 0) return nums[i];
+    }
+    return null;
+  }
+  async function altcha(url: string): Promise<string> {
+    const t0 = performance.now();
+    const c: Challenge = await (await fetch(url, { headers: { Accept: 'application/json' }, cache: 'no-store' })).json();
+    const number = await solve(c);
+    if (number === null) throw new Error('altcha');
+    return btoa(JSON.stringify({ algorithm: c.algorithm, challenge: c.challenge, number, salt: c.salt, signature: c.signature, took: Math.round(performance.now() - t0) }));
+  }
+
   document.querySelectorAll<HTMLFormElement>('[data-quote-form]').forEach((form) => {
     const t = form.querySelector<HTMLInputElement>('[data-form-time]');
     if (t) t.value = String(Math.floor(Date.now() / 1000));
     const status = form.querySelector<HTMLElement>('[data-form-status]');
-    form.addEventListener('submit', (e) => {
+    const payload = form.querySelector<HTMLInputElement>('[data-altcha-payload]');
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const say = (m: string) => { if (status) status.textContent = m; };
+    if (new URLSearchParams(location.search).has('blad')) say('Nie udało się wysłać formularza. Spróbuj ponownie albo zadzwoń: 605 090 322.');
+
+    // Zadanie ALTCHA pobieramy przy pierwszej interakcji z formularzem, żeby było gotowe przed wysłaniem.
+    let proof: Promise<string> | null = null;
+    const start = () => { if (!form.dataset.preview && !proof) proof = altcha(form.dataset.altcha!).catch(() => { proof = null; return ''; }); };
+    form.addEventListener('focusin', start, { once: true });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
       const invalid = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]')].find((el) => !el.checkValidity());
       if (invalid) {
-        e.preventDefault();
-        if (status) status.textContent = 'Uzupełnij zaznaczone pola: rodzaj, zakres, miejscowość, imię i kontakt.';
+        say('Uzupełnij zaznaczone pola: rodzaj, zakres, miejscowość, imię i kontakt.');
         invalid.setAttribute('aria-invalid', 'true');
         invalid.focus();
         return;
       }
-      if (form.dataset.preview) {
-        e.preventDefault();
-        if (status) status.textContent = 'Wersja podglądowa: wiadomość nie została wysłana. Zadzwoń: 605 090 322.';
+      if (form.dataset.preview) { say('Wersja podglądowa: wiadomość nie została wysłana. Zadzwoń: 605 090 322.'); return; }
+
+      if (button) button.disabled = true;
+      say('Wysyłam…');
+      try {
+        start();
+        const p = await proof;
+        if (!p) throw new Error('altcha');
+        if (payload) payload.value = p;
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        const data = await res.json().catch(() => ({ ok: false }));
+        if (data.ok) {
+          sessionStorage.setItem('profit-lead', '1');
+          location.href = data.redirect;
+          return;
+        }
+        say(data.error || 'Nie udało się wysłać formularza. Zadzwoń: 605 090 322.');
+      } catch {
+        say('Nie udało się wysłać formularza. Sprawdź połączenie albo zadzwoń: 605 090 322.');
       }
+      proof = null; // nowe zadanie przy kolejnej próbie
+      if (button) button.disabled = false;
     });
   });
 </script>

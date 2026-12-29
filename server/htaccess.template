@@ -1,0 +1,93 @@
+# Profit S.C. – wersja produkcyjna (Zenbox, LiteSpeed).
+# PLIK GENEROWANY przez scripts/production.mjs z server/htaccess.template. Nie edytuj w public_html.
+
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddDefaultCharset utf-8
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # --- HTTPS i adres bez www ---
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://profit-sc.eu%{REQUEST_URI} [R=301,L,NE]
+
+  # --- Pliki ukryte i biblioteki PHP: brak dostępu (poza .well-known) ---
+  RewriteRule (^|/)\.(?!well-known/) - [F,L]
+  RewriteRule ^_lib(/|$) - [F,L]
+
+  # --- Stara strona (WordPress): adresy z parametrem ?p= / ?page_id= ---
+  RewriteCond %{QUERY_STRING} (^|&)(p|page_id|cat|m)=
+  RewriteRule ^$ /? [R=301,L]
+
+  # --- Stara strona: 410 (śmieci z szablonu, wp-admin) ---
+  #@REDIRECTS-START
+  RewriteRule ^(hello-world|witaj-swiecie|duis-sed-odio-[^/]*|sed-odio-[^/]*|shortcodes|przykladowa-strona|career)/?$ - [G,L]
+  RewriteRule ^(author|feed|comments|tag)(/.*)?$ - [G,L]
+  RewriteRule ^20[0-9]{2}/[0-9]{2}(/.*)?$ - [G,L]
+  RewriteRule ^(wp-admin|wp-content|wp-includes)(/.*)?$ - [G,L]
+  RewriteRule ^(wp-login\.php|xmlrpc\.php|wp-cron\.php)$ - [G,L]
+
+  # --- Stara strona: 301 na nowe odpowiedniki ---
+  RewriteRule ^(meble-chrzanow|meble-na-wymiar-zalety-chrzanow|meble-katowice)/?$ / [R=301,L]
+  RewriteRule ^(blog|category/bez-kategorii|category/ciekawostki|kategoria(/[^/]+)?)/?$ / [R=301,L]
+  RewriteRule ^category/meble-na-wymiar-kuchenne-krakow-katowice/?$ /kuchnie-na-wymiar/ [R=301,L]
+  RewriteRule ^(meble-na-wymiar-kuchenne-(chrzanow|katowice|krakow)|realizacje/kuchnie|nowoczesne-rozwiazania-kuchni|otwarta-kuchnia-na-salon)/?$ /kuchnie-na-wymiar/ [R=301,L]
+  RewriteRule ^(kuchnia-[^/]+|agd-kuchni-ktory-sprzet-wybrac|czesto-popelniane-bledy-aranzacji-kuchni|dobrac-oswietlenie-kuchni|elektryczne-otwieranie-szafek-kuchennych|lakierowane-fronty-mebli-kuchennych-korzystac|meble-kuchenne-krakowkatowice-z-plyty-fornirowane-co-wybrac|montaz-blatu-kuchennego-na-jakiej-wysokosci-chrzanow|plyta-ceramiczna-gazowa-indukcyjna)/?$ /kuchnie-na-wymiar/ [R=301,L]
+  RewriteRule ^(a-moze-modne-meble-zywe-kolory-sypialni|czyszczenie-i-konserwacja-mebli-z-plyty-mdf|klasyczne-funkcjonalne-nowoczesne-meble|meble-z-dawnej-epoki-w-nowoczesnym-wnetrzu-krakow-katowice-chrzanow|moj-kawalek-podlogi|nowoczesne-projekty-mebli|grojec-nowoczesne-meble-na-wymiar|montaz-mebli-w-bel-pol-krakow|realizacja-pod-krakowem-w-nielepice|materiay)/?$ /dla-domu/ [R=301,L]
+  RewriteRule ^realizacje/garderoby/?$ /szafy-i-garderoby/ [R=301,L]
+  RewriteRule ^realizacje/lazienki/?$ /meble-lazienkowe-na-wymiar/ [R=301,L]
+  RewriteRule ^realizacje/(meble-biurowe|sala-wykladowa)/?$ /meble-biurowe-na-wymiar/ [R=301,L]
+  RewriteRule ^realizacje/nowy-targ/?$ /realizacje/kuchnia-nowy-targ/ [R=301,L]
+  RewriteRule ^portfolio/realizacja-meble-kuchenne-osiek/?$ /realizacje/kuchnia-osiek/ [R=301,L]
+  RewriteRule ^(realizacje/meble-hotelowe|portfolio/novotel-2|portfolio/hotel-ostaniec|portfolio/residence-kalimera-grecja|portfolio/urzad-[^/]+|portfolio/starostwo-[^/]+|portfolio/zespol-szkol-[^/]+|portfolio/miejski-zespol-[^/]+|lawy-szkolne-dla-zsp-libiaz)/?$ /meble-hotelowe-i-dla-instytucji/ [R=301,L]
+  RewriteRule ^(oferta|realizacja-bielsko-biala-galeria-sfera-dla-unikom)/?$ /meble-dla-firm/ [R=301,L]
+  RewriteRule ^(referencje|portfolio)(/.*)?$ /o-firmie/#referencje [R=301,L,NE]
+  RewriteRule ^(onas|profit)/?$ /o-firmie/ [R=301,L]
+  RewriteRule ^kontakt$ /kontakt/ [R=301,L]
+  RewriteRule ^(privacy-policy|prywatnosc|cookie-policy)/?$ /polityka-prywatnosci/ [R=301,L]
+  #@REDIRECTS-END
+
+  # Stare pojedyncze realizacje, których nie ma na nowej stronie
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^realizacje/.+$ /realizacje/ [R=301,L]
+</IfModule>
+
+# --- Nagłówki bezpieczeństwa ---
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+  Header always set Content-Security-Policy "{{CSP}}"
+  Header unset X-Powered-By
+
+  # Pamięć podręczna: pliki z hashem w nazwie na rok, HTML zawsze sprawdzany
+  SetEnvIf Request_URI "^/_astro/" PROFIT_IMMUTABLE
+  Header set Cache-Control "public, max-age=31536000, immutable" env=PROFIT_IMMUTABLE
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(svg|png|ico|webmanifest)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "\.php$">
+    Header set Cache-Control "no-store"
+    Header set X-Robots-Tag "noindex, nofollow"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType image/avif .avif
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript application/json image/svg+xml
+</IfModule>

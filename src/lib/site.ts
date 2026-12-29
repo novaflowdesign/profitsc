@@ -51,3 +51,18 @@ export const servicesHome = [
   { label: 'Szafy i garderoby', path: '/szafy-i-garderoby/' },
   { label: 'Meble łazienkowe', path: '/meble-lazienkowe-na-wymiar/' },
 ];
+
+// Analityka i reklamy (ładowane dopiero po zgodzie, Consent Mode v2). Puste = nic się nie ładuje.
+// [DO UZUPEŁNIENIA] identyfikatory od klienta: GA4 „G-…”, Google Ads „AW-…” i etykiety konwersji.
+export const analytics = {
+  ga4: null as string | null, // np. 'G-XXXXXXXXXX'
+  ads: null as string | null, // np. 'AW-123456789'
+  conversions: {
+    form: null as string | null, // etykieta konwersji „wysłany formularz”, np. 'AbCdEf123'
+    phone: null as string | null, // „kliknięcie telefonu”
+    email: null as string | null, // „kliknięcie e-maila”
+  },
+};
+
+/** Baner zgód: aktywny, gdy są identyfikatory Google, a na podglądzie zawsze (do obejrzenia). */
+export const consentEnabled = Boolean(analytics.ga4 || analytics.ads) || !isProduction;

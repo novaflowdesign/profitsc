@@ -1,0 +1,127 @@
+---
+// Baner zgód (RODO) + Consent Mode v2. Tagi Google ładują się dopiero po zgodzie (tryb podstawowy).
+// Zdarzenia: phone_click, email_click (atrybut data-track) i generate_lead na /dziekujemy/.
+import { analytics, consentEnabled as enabled } from '../lib/site';
+import { href } from '../lib/url';
+const configured = Boolean(analytics.ga4 || analytics.ads);
+const btn = 'btn min-h-11 flex-1 px-4 text-[0.75rem]';
+---
+{enabled && (
+  <div
+    id="zgody"
+    class="fixed inset-x-3 bottom-[calc(3.75rem+env(safe-area-inset-bottom))] z-50 max-w-[27rem] border border-line bg-white p-5 shadow-[0_10px_40px_rgba(0,0,0,.12)] md:left-auto md:right-5 md:bottom-5 md:p-6"
+    role="dialog"
+    aria-labelledby="zgody-h"
+    aria-describedby="zgody-opis"
+    hidden
+    data-consent
+    data-config={JSON.stringify(analytics)}
+  >
+    <h2 id="zgody-h" class="text-[0.75rem] font-semibold uppercase tracking-[0.14em]">Pliki cookies</h2>
+    <p id="zgody-opis" class="mt-2 text-[0.875rem] leading-relaxed text-muted">
+      Chcemy mierzyć ruch na stronie i skuteczność reklam (Google Analytics, Google Ads). Włączymy to tylko za Twoją zgodą.{" "}
+      <a class="link text-ink" href={href('/polityka-prywatnosci/#cookies')}>Więcej</a>
+    </p>
+    <fieldset class="mt-4 hidden space-y-2 border-t border-line pt-4 text-[0.875rem]" data-consent-details>
+      <legend class="sr-only">Wybierz rodzaje cookies</legend>
+      <label class="flex items-center gap-3"><input type="checkbox" checked disabled class="h-4 w-4" /> Niezbędne (zapamiętanie wyboru)</label>
+      <label class="flex items-center gap-3"><input type="checkbox" name="analytics" class="h-4 w-4 accent-accent" /> Analityczne (Google Analytics)</label>
+      <label class="flex items-center gap-3"><input type="checkbox" name="ads" class="h-4 w-4 accent-accent" /> Reklamowe (Google Ads)</label>
+    </fieldset>
+    <div class="mt-4 flex gap-2">
+      <button type="button" class={`${btn} btn-ghost btn-noarrow`} data-consent-choice="none">Odrzucam</button>
+      <button type="button" class={`${btn} btn-primary btn-noarrow`} data-consent-choice="all">Akceptuję</button>
+    </div>
+    <button type="button" class="mt-3 text-[0.8125rem] text-muted underline underline-offset-4 hover:text-ink" aria-expanded="false" data-consent-more>Ustawienia</button>
+    {!configured && <p class="mt-3 text-[0.75rem] text-muted">Podgląd: identyfikatory Google nie są jeszcze ustawione, nic się nie ładuje.</p>}
+  </div>
+)}
+
+<script>
+  type Cfg = { ga4: string | null; ads: string | null; conversions: { form: string | null; phone: string | null; email: string | null } };
+  type Choice = { v: 1; analytics: boolean; ads: boolean; ts: number };
+  const KEY = 'profit-consent';
+  const YEAR = 365 * 24 * 3600 * 1000;
+  const box = document.querySelector<HTMLElement>('[data-consent]');
+  const cfg: Cfg | null = box ? JSON.parse(box.dataset.config || 'null') : null;
+  const w = window as unknown as { dataLayer: unknown[]; gtag: (...a: unknown[]) => void };
+
+  const read = (): Choice | null => {
+    try {
+      const c = JSON.parse(localStorage.getItem(KEY) || 'null') as Choice | null;
+      return c && c.v === 1 && Date.now() - c.ts < YEAR ? c : null;
+    } catch { return null; }
+  };
+
+  let loaded = false;
+  function apply(c: Choice) {
+    if (!cfg) return;
+    w.gtag('consent', 'update', {
+      analytics_storage: c.analytics ? 'granted' : 'denied',
+      ad_storage: c.ads ? 'granted' : 'denied',
+      ad_user_data: c.ads ? 'granted' : 'denied',
+      ad_personalization: c.ads ? 'granted' : 'denied',
+    });
+    const id = (c.analytics && cfg.ga4) || (c.ads && cfg.ads);
+    if (!id || loaded) return;
+    loaded = true;
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
+    document.head.appendChild(s);
+    w.gtag('js', new Date());
+    if (c.analytics && cfg.ga4) w.gtag('config', cfg.ga4);
+    if (c.ads && cfg.ads) w.gtag('config', cfg.ads);
+    // Konwersja „wysłany formularz”: tylko raz, po przekierowaniu z formularza.
+    if (sessionStorage.getItem('profit-lead')) {
+      sessionStorage.removeItem('profit-lead');
+      track('generate_lead', 'form');
+    }
+  }
+
+  function track(event: string, conv: keyof Cfg['conversions']) {
+    const c = read();
+    if (!cfg || !c || !loaded) return;
+    if (c.analytics && cfg.ga4) w.gtag('event', event);
+    const label = cfg.conversions[conv];
+    if (c.ads && cfg.ads && label) w.gtag('event', 'conversion', { send_to: `${cfg.ads}/${label}` });
+  }
+
+  function save(analytics: boolean, ads: boolean) {
+    const c: Choice = { v: 1, analytics, ads, ts: Date.now() };
+    try { localStorage.setItem(KEY, JSON.stringify(c)); } catch {}
+    if (box) box.hidden = true;
+    apply(c);
+  }
+
+  if (box && cfg) {
+    const details = box.querySelector<HTMLElement>('[data-consent-details]')!;
+    const more = box.querySelector<HTMLButtonElement>('[data-consent-more]')!;
+    const inputs = { analytics: box.querySelector<HTMLInputElement>('input[name="analytics"]')!, ads: box.querySelector<HTMLInputElement>('input[name="ads"]')! };
+    const open = (withDetails = false) => {
+      const c = read();
+      inputs.analytics.checked = !!c?.analytics;
+      inputs.ads.checked = !!c?.ads;
+      details.classList.toggle('hidden', !withDetails);
+      more.setAttribute('aria-expanded', String(withDetails));
+      more.textContent = withDetails ? 'Zapisz wybór' : 'Ustawienia';
+      box.hidden = false;
+    };
+    box.querySelectorAll<HTMLButtonElement>('[data-consent-choice]').forEach((b) =>
+      b.addEventListener('click', () => (b.dataset.consentChoice === 'all' ? save(true, true) : save(false, false))));
+    more.addEventListener('click', () => {
+      if (more.getAttribute('aria-expanded') === 'true') save(inputs.analytics.checked, inputs.ads.checked);
+      else open(true);
+    });
+    document.querySelectorAll('[data-consent-open]').forEach((b) => b.addEventListener('click', () => { open(true); box.querySelector('h2')?.scrollIntoView({ block: 'nearest' }); }));
+
+    const c = read();
+    if (c) apply(c); else open(false);
+
+    document.addEventListener('click', (e) => {
+      const a = (e.target as Element).closest<HTMLElement>('[data-track]');
+      if (a?.dataset.track === 'phone') track('phone_click', 'phone');
+      if (a?.dataset.track === 'email') track('email_click', 'email');
+    });
+  }
+</script>

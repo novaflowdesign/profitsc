@@ -1,7 +1,7 @@
 ---
 import LogoMark from './LogoMark.astro';
 import Todo from './Todo.astro';
-import { company, nav, servicesBusiness, servicesHome } from '../lib/site';
+import { company, consentEnabled, nav, servicesBusiness, servicesHome } from '../lib/site';
 import { href } from '../lib/url';
 const year = new Date().getFullYear();
 const col = 'mt-5 space-y-2.5 text-[0.9375rem] text-dark-muted';
@@ -39,7 +39,7 @@ const a = 'transition-colors hover:text-white';
   <div class="wrap">
     <div class="flex flex-col gap-2 border-t border-white/15 py-7 text-[0.8125rem] text-dark-muted md:flex-row md:justify-between">
       <p>© {year} {company.legalName} · NIP {company.nip}</p>
-      <p><a class={`${a} link`} href={href('/polityka-prywatnosci/')}>Polityka prywatności</a></p>
+      <p class="flex gap-6"><a class={`${a} link`} href={href('/polityka-prywatnosci/')}>Polityka prywatności</a>{consentEnabled && <button type="button" class={`${a} link`} data-consent-open>Ustawienia cookies</button>}</p>
     </div>
   </div>
 </footer>
