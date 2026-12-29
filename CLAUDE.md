@@ -26,6 +26,8 @@ Pełny brief: `BRIEF.md` (poza repo). Strategia i układy: `notatki/` (poza repo
 
 ## Struktura
 - Treść usług: `src/lib/services.ts` (szablon `src/pages/[usluga].astro`, huby przez `src/components/Hub.astro`).
+- Poradniki: `src/content/poradniki/*.md` (wartości we frontmatterze w cudzysłowach; braki jako `<mark class="todo">[DO UZUPEŁNIENIA: …]</mark>`; linki wewnętrzne od `/`, prefiks podglądu dodaje szablon).
+- Menu: „Dla firm” i „Dla domu” mają rozwijane podmenu (lista z `servicesBusiness` / `servicesHome` w `site.ts`).
 - Serwer: `server/` (formularz PHP, ALTCHA, PHPMailer w `_lib/`, szablon `.htaccess`, przykład konfiguracji). Kopiowane do `dist/` tylko w buildzie produkcyjnym (`scripts/production.mjs`).
 - Analityka: identyfikatory w `analytics` w `src/lib/site.ts`; baner `src/components/Consent.astro`.
 - Wdrożenie: `WDROZENIE.md`.

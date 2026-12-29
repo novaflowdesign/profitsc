@@ -26,6 +26,7 @@ const realizacje = (await getCollection('realizacje'))
   .filter((r) => s.kategorie.includes(r.data.kategoria))
   .sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
 const cover = realizacje[0];
+const guides = (await getCollection('poradniki')).filter((g) => g.data.usluga === path || (s.grupa === 'dom' && g.data.usluga === '/dla-domu/')).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
 const siblings = services.filter((x) => x.grupa === s.grupa && x.slug !== s.slug);
 const schema = [
   breadcrumbSchema(Astro.site, crumbs),
@@ -160,6 +161,17 @@ const schema = [
   )}
 
   <FaqList items={s.faq} />
+
+  {guides.length > 0 && (
+    <section aria-labelledby="poradniki" class="wrap pt-20 md:pt-28">
+      <h2 id="poradniki" class="text-[0.8125rem] font-semibold uppercase tracking-[0.14em] text-muted">Poradniki</h2>
+      <ul class="mt-6 grid gap-x-8 border-t border-line md:grid-cols-2">
+        {guides.map((g) => (
+          <li class="border-b border-line"><a href={href(`/poradniki/${g.id}/`)} class="group flex items-baseline justify-between gap-6 py-6 text-[1.1875rem] hover:text-accent">{g.data.tytul}<span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span></a></li>
+        ))}
+      </ul>
+    </section>
+  )}
 
   <!-- POWIĄZANE -->
   <nav aria-labelledby="powiazane" class="wrap pt-20 md:pt-28">

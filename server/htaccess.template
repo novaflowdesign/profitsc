@@ -32,7 +32,7 @@ AddDefaultCharset utf-8
 
   # --- Stara strona: 301 na nowe odpowiedniki ---
   RewriteRule ^(meble-chrzanow|meble-na-wymiar-zalety-chrzanow|meble-katowice)/?$ / [R=301,L]
-  RewriteRule ^(blog|category/bez-kategorii|category/ciekawostki|kategoria(/[^/]+)?)/?$ / [R=301,L]
+  RewriteRule ^(blog|category/bez-kategorii|category/ciekawostki|kategoria(/[^/]+)?)/?$ /poradniki/ [R=301,L]
   RewriteRule ^category/meble-na-wymiar-kuchenne-krakow-katowice/?$ /kuchnie-na-wymiar/ [R=301,L]
   RewriteRule ^(meble-na-wymiar-kuchenne-(chrzanow|katowice|krakow)|realizacje/kuchnie|nowoczesne-rozwiazania-kuchni|otwarta-kuchnia-na-salon)/?$ /kuchnie-na-wymiar/ [R=301,L]
   RewriteRule ^(kuchnia-[^/]+|agd-kuchni-ktory-sprzet-wybrac|czesto-popelniane-bledy-aranzacji-kuchni|dobrac-oswietlenie-kuchni|elektryczne-otwieranie-szafek-kuchennych|lakierowane-fronty-mebli-kuchennych-korzystac|meble-kuchenne-krakowkatowice-z-plyty-fornirowane-co-wybrac|montaz-blatu-kuchennego-na-jakiej-wysokosci-chrzanow|plyta-ceramiczna-gazowa-indukcyjna)/?$ /kuchnie-na-wymiar/ [R=301,L]

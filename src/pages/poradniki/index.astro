@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import QuoteSection from '../../components/QuoteSection.astro';
+import { breadcrumbSchema } from '../../lib/schema';
+import { readingMinutes } from '../../lib/read';
+import { href } from '../../lib/url';
+
+const all = (await getCollection('poradniki')).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
+const groups = [
+  { label: 'Dla gabinetów i firm', items: all.filter((p) => p.data.grupa === 'firma') },
+  { label: 'Dla domu', items: all.filter((p) => p.data.grupa === 'dom') },
+];
+const crumbs = [{ label: 'Poradniki', path: '/poradniki/' }];
+---
+<Base
+  title="Poradniki: meble na wymiar dla gabinetów, firm i domów | Profit S.C."
+  description="Poradniki o meblach na wymiar: koszt zabudowy gabinetu i kuchni, materiały odporne na dezynfekcję, planowanie sterylizatorni, wymiary lady recepcyjnej, przebieg zamówienia."
+  schema={[breadcrumbSchema(Astro.site, crumbs)]}
+>
+  <PageHead crumbs={crumbs} eyebrow="Poradniki" title="Zanim zamówisz meble" lead="Od czego zależy cena, jakie materiały wybrać i jak zaplanować wnętrze. Konkretnie, bez sprzedażowych haseł." cta={false} />
+
+  {groups.map((g, gi) => (
+    <section aria-labelledby={`grupa-${gi}`} class="wrap pt-20 md:pt-28">
+      <h2 id={`grupa-${gi}`} class="text-[0.8125rem] font-semibold uppercase tracking-[0.14em] text-muted">{g.label}</h2>
+      <ul class="mt-6 border-t border-line">
+        {g.items.map((p) => (
+          <li class="border-b border-line">
+            <a href={href(`/poradniki/${p.id}/`)} class="group grid gap-3 py-8 md:grid-cols-12 md:items-baseline md:gap-8 md:py-10">
+              <h3 class="text-[1.375rem] transition-colors group-hover:text-accent md:col-span-5 md:text-[1.625rem]">{p.data.tytul}</h3>
+              <p class="text-muted md:col-span-5">{p.data.lead}</p>
+              <span class="text-[0.8125rem] text-muted md:col-span-2 md:text-right">{readingMinutes(p.body)} min czytania <span aria-hidden="true" class="ml-1 inline-block transition-transform group-hover:translate-x-1">→</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <QuoteSection idPrefix="poradniki" source="/poradniki/" title="Wolisz zapytać od razu?" />
+</Base>

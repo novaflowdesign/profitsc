@@ -1,0 +1,82 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import QuoteSection from '../../components/QuoteSection.astro';
+import { breadcrumbSchema } from '../../lib/schema';
+import { readingMinutes } from '../../lib/read';
+import { services } from '../../lib/services';
+import { mainPhone } from '../../lib/site';
+import { href } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('poradniki')).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
+  return all.map((p) => ({ params: { slug: p.id }, props: { p, all } }));
+}
+interface Props { p: CollectionEntry<'poradniki'>; all: CollectionEntry<'poradniki'>[] }
+const { p, all } = Astro.props;
+const d = p.data;
+// HTML z Markdowna; linki wewnętrzne (/kontakt/) dostają prefiks `base` (podgląd na GitHub Pages).
+const html = (p.rendered?.html ?? '').replace(/href="\/(?!\/)/g, `href="${href('/')}`);
+const path = `/poradniki/${p.id}/`;
+const crumbs = [{ label: 'Poradniki', path: '/poradniki/' }, { label: d.tytul, path }];
+const service = services.find((s) => `/${s.slug}/` === d.usluga);
+const serviceLabel = service?.label ?? (d.usluga === '/dla-domu/' ? 'Meble na wymiar do domu' : 'Meble na wymiar dla firm');
+const more = all.filter((x) => x.id !== p.id && x.data.grupa === d.grupa).slice(0, 3);
+const dateLabel = d.data.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' });
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: d.tytul,
+  description: d.opis,
+  datePublished: d.data.toISOString().slice(0, 10),
+  dateModified: d.data.toISOString().slice(0, 10),
+  inLanguage: 'pl-PL',
+  mainEntityOfPage: new URL(href(path), Astro.site).href,
+  author: { '@id': `${new URL(href('/'), Astro.site).href}#firma` },
+  publisher: { '@id': `${new URL(href('/'), Astro.site).href}#firma` },
+};
+---
+<Base title={d.tytulSeo} description={d.opis} schema={[breadcrumbSchema(Astro.site, crumbs), article]}>
+  <article>
+    <header class="wrap pt-8 md:pt-12">
+      <Breadcrumbs items={crumbs} />
+      <div class="mt-10 max-w-4xl md:mt-14">
+        <p class="eyebrow">Poradnik</p>
+        <h1 id="h1" class="h-display mt-5">{d.tytul}</h1>
+        <p class="lead mt-6 max-w-[42rem]">{d.lead}</p>
+        <p class="mt-6 text-[0.8125rem] text-muted"><time datetime={d.data.toISOString().slice(0, 10)}>{dateLabel}</time> · {readingMinutes(p.body)} min czytania · Profit S.C.</p>
+      </div>
+    </header>
+
+    <div class="wrap mt-14 grid gap-14 border-t border-line pt-14 md:mt-16 md:grid-cols-12 md:gap-16">
+      <div class="prose-article max-w-[42rem] md:col-span-8">
+        <Fragment set:html={html} />
+      </div>
+      <aside class="md:col-span-4" aria-label="Wycena">
+        <div class="bg-alt p-7 md:sticky md:top-28">
+          <p class="eyebrow">Wycena</p>
+          <p class="mt-4 text-[1.375rem] font-light leading-snug">Planujesz takie meble? Opisz krótko, co chcesz zrobić.</p>
+          <div class="mt-6 flex flex-col gap-3">
+            <a href="#wycena" class="btn btn-primary">Poproś o wycenę</a>
+            <a href={`tel:${mainPhone.tel}`} data-track="phone" class="btn btn-ghost btn-noarrow">{mainPhone.display}</a>
+          </div>
+          <a href={href(d.usluga)} class="more mt-7">{serviceLabel} <span aria-hidden="true">→</span></a>
+        </div>
+      </aside>
+    </div>
+  </article>
+
+  {more.length > 0 && (
+    <section aria-labelledby="wiecej" class="wrap pt-20 md:pt-28">
+      <h2 id="wiecej" class="text-[0.8125rem] font-semibold uppercase tracking-[0.14em] text-muted">Przeczytaj też</h2>
+      <ul class="mt-6 grid gap-x-8 border-t border-line md:grid-cols-3">
+        {more.map((x) => (
+          <li class="border-b border-line md:border-b-0"><a href={href(`/poradniki/${x.id}/`)} class="block py-6 text-[1.1875rem] hover:text-accent">{x.data.tytul}</a></li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <QuoteSection idPrefix="poradnik" defaultType={d.grupa} source={path} />
+</Base>

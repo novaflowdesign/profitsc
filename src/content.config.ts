@@ -26,4 +26,19 @@ const realizacje = defineCollection({
     }),
 });
 
-export const collections = { realizacje };
+// Poradnik = plik src/content/poradniki/<adres>.md. Treść w Markdownie, braki jako <mark class="todo">[DO UZUPEŁNIENIA: …]</mark>.
+const poradniki = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/poradniki' }),
+  schema: z.object({
+    tytul: z.string(), // H1
+    tytulSeo: z.string(), // <title>
+    opis: z.string(), // meta description
+    lead: z.string(),
+    grupa: z.enum(['firma', 'dom']),
+    usluga: z.string(), // adres strony usługi, np. /meble-do-gabinetu-stomatologicznego/
+    data: z.coerce.date(),
+    kolejnosc: z.number().default(100),
+  }),
+});
+
+export const collections = { realizacje, poradniki };

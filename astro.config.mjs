@@ -6,9 +6,11 @@ import tailwindcss from '@tailwindcss/vite';
 const target = process.env.BUILD_TARGET === 'production' ? 'production' : 'preview';
 const isProd = target === 'production';
 
+const base = isProd ? '/' : '/profitsc/';
+
 export default defineConfig({
   site: isProd ? 'https://profit-sc.eu' : 'https://novaflowdesign.github.io',
-  base: isProd ? '/' : '/profitsc/',
+  base,
   trailingSlash: 'always',
   build: { format: 'directory', inlineStylesheets: 'always' },
   vite: {

@@ -7,10 +7,12 @@ import { href } from '../lib/url';
 
 export const GET: APIRoute = async ({ site }) => {
   const realizacje = await getCollection('realizacje');
+  const poradniki = await getCollection('poradniki');
   const paths = !isProduction ? [] : [
     '/', '/meble-dla-firm/', '/dla-domu/',
     ...services.map((s) => `/${s.slug}/`),
     '/realizacje/', ...realizacje.map((r) => `/realizacje/${r.id}/`),
+    '/poradniki/', ...poradniki.map((p) => `/poradniki/${p.id}/`),
     '/o-firmie/', '/kontakt/', '/polityka-prywatnosci/',
   ];
   const urls = paths.map((p) => `  <url><loc>${new URL(href(p), site).href}</loc></url>`).join('\n');

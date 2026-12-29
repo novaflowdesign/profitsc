@@ -31,6 +31,7 @@ const list = services.filter((s) => s.grupa === p.grupa);
 const realizacje = (await getCollection('realizacje')).filter((r) => r.data.grupa === p.grupa).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
 const cover = realizacje.find((r) => r.data.zdjecia.length)?.data.zdjecia[0] ?? (realizacje[0] && { src: realizacje[0].data.okladka, alt: realizacje[0].data.okladkaAlt });
 const crumbs = [{ label: p.label, path: p.path }];
+const guides = (await getCollection('poradniki')).filter((g) => g.data.grupa === p.grupa).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
 ---
 <Base title={p.title} description={p.description} schema={[breadcrumbSchema(Astro.site, crumbs)]}>
   <PageHead crumbs={crumbs} eyebrow={p.eyebrow} title={p.h1} lead={p.lead} image={cover?.src} imageAlt={cover?.alt} fallback={p.grupa === 'firma' ? 'recepcja' : 'kuchnia'} />
@@ -120,5 +121,18 @@ const crumbs = [{ label: p.label, path: p.path }];
 
   <div class="mt-24 md:mt-36"><Steps ctaHref="#wycena" /></div>
   <FaqList items={p.faq} />
+  {guides.length > 0 && (
+    <section aria-labelledby="poradniki" class="wrap pt-20 md:pt-28">
+      <div class="flex flex-wrap items-baseline justify-between gap-4">
+        <h2 id="poradniki" class="text-[0.8125rem] font-semibold uppercase tracking-[0.14em] text-muted">Poradniki</h2>
+        <a href={href('/poradniki/')} class="more">Wszystkie <span aria-hidden="true">→</span></a>
+      </div>
+      <ul class="mt-6 grid gap-x-8 border-t border-line md:grid-cols-2">
+        {guides.map((g) => (
+          <li class="border-b border-line"><a href={href(`/poradniki/${g.id}/`)} class="group flex items-baseline justify-between gap-6 py-6 text-[1.1875rem] hover:text-accent">{g.data.tytul}<span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span></a></li>
+        ))}
+      </ul>
+    </section>
+  )}
   <QuoteSection idPrefix="hub" defaultType={p.grupa} source={p.path} />
 </Base>
