@@ -46,6 +46,7 @@ const business = {
     { '@type': 'Country', name: 'Polska' },
   ],
   sameAs: [company.googleProfile],
+  openingHoursSpecification: company.openingHours.map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.days, opens: h.opens, closes: h.closes })),
 };
 const jsonLd = [business, ...schema];
 ---

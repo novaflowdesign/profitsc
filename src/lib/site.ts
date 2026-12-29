@@ -21,7 +21,9 @@ export const company = {
     { display: '605 999 919', tel: '+48605999919', label: '' },
     { display: '724 244 242', tel: '+48724244242', label: '' },
   ],
-  hours: null as null | string, // [DO UZUPEŁNIENIA] pełne godziny (Profil Google: zamknięcie 15:00)
+  // Godziny z Profilu Firmy w Google (zrzut z 2026-12-29). Zmiana tutaj = stopka, kontakt i dane dla Google.
+  hours: 'pn–pt 7:00–15:00, sob–nd nieczynne' as null | string,
+  openingHours: [{ days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '07:00', closes: '15:00' }],
   googleProfile: 'https://share.google/pfDdHW6dVXSJTQdFx',
   googleRating: { value: '4,6', count: 37, asOf: 'grudzień 2026' },
   serviceArea: 'Chrzanów i okolice (ok. 50 km), a przy zleceniach dla firm cała Polska',
