@@ -14,7 +14,7 @@ import Steps from '../components/Steps.astro';
 import FaqList from '../components/FaqList.astro';
 import QuoteSection from '../components/QuoteSection.astro';
 import { company, servicesBusiness } from '../lib/site';
-import { references, quotes } from '../lib/services';
+import { references, quotes, stats } from '../lib/services';
 import { href } from '../lib/url';
 
 const all = (await getCollection('realizacje')).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
@@ -125,9 +125,7 @@ const faq = [
         <h2 id="o-firmie" class="h-section mt-5">Producent mebli z&nbsp;Chrzanowa</h2>
         <p class="lead mt-6">Od {company.foundingYear} roku robimy meble na wymiar dla domów, firm i instytucji: od kuchni i szaf po wyposażenie gabinetów, hoteli i urzędów.</p>
         <dl class="mt-10 grid grid-cols-3 gap-6 border-t border-line pt-8">
-          <div class="flex flex-col-reverse gap-2"><dt class="text-[0.8125rem] text-muted">na rynku od</dt><dd class="text-[2rem] font-light leading-none">{company.foundingYear}</dd></div>
-          <div class="flex flex-col-reverse gap-2"><dt class="text-[0.8125rem] text-muted">ocena w Google</dt><dd class="text-[2rem] font-light leading-none">{company.googleRating.value}</dd></div>
-          <div class="flex flex-col-reverse gap-2"><dt class="text-[0.8125rem] text-muted">opinii w Google</dt><dd class="text-[2rem] font-light leading-none">{company.googleRating.count}</dd></div>
+          {stats.map((x) => <div class="flex flex-col-reverse justify-end gap-2"><dt class="text-[0.8125rem] leading-snug text-muted">{x.label}</dt><dd class="text-[2rem] font-light leading-none">{x.value}</dd></div>)}
         </dl>
         <a href={href('/o-firmie/')} class="more mt-10">Poznaj nas <span aria-hidden="true">→</span></a>
       </div>

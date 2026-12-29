@@ -1,3 +1,4 @@
+import { company } from './site';
 // Treść podstron usług. Jeden obiekt = jedna podstrona (jedna fraza główna, patrz notatki/strategia.md).
 // Zasada: piszemy, jak podchodzimy do tematu i od czego coś zależy. Konkrety firmy (czas, gwarancja,
 // materiały, z których naprawdę korzysta, ceny) mają `todo`, dopóki klient ich nie potwierdzi.
@@ -485,4 +486,19 @@ export const references = [
 export const quotes = [
   { text: 'Meble cechują się wysoką jakością i estetyką oraz funkcjonalnością. Montaż przebiegł bardzo profesjonalnie.', who: 'Bartosz Gil', org: 'Gabinet Stomatologii Estetycznej', grupa: 'firma' as const },
   { text: 'Firma reagowała szybko i elastycznie na wszystkie nasze sugestie i oczekiwania. Prace zostały wykonane sprawnie i terminowo.', who: 'Jolanta Koclęga', org: 'BODEKO Hotele', grupa: 'firma' as const },
+];
+
+// Pełna lista ze starej strony (do potwierdzenia przez klienta, czy nadal można ją pokazywać).
+export const referencesFull = [
+  { group: 'Hotele i obiekty', items: ['Novotel Katowice', 'Hotel Ostaniec, Podlesice', 'Apartamenty Kalimera, Grecja', 'Zatorland'] },
+  { group: 'Instytucje publiczne', items: ['Urząd Miasta Chrzanów', 'Starostwo Powiatowe w Chrzanowie', 'Urząd Miejski w Libiążu', 'ZS KSW w Libiążu', 'MZOPOW Jaworzno'] },
+  { group: 'Firmy', items: ['Wisła Kraków S.A.', 'Tauron Dystrybucja, Trzebinia', 'Ocynkownia Śląsk', 'Lemarpol', 'Max Fliz', 'Schachermayer', 'PPHU Grass, Zabierzów', 'Galeria Sfera, Bielsko-Biała'] },
+  { group: 'Zdrowie', items: ['Gabinet Stomatologii Estetycznej', 'Apteka Rodzinna'] },
+];
+
+// Liczby do sekcji „O firmie”: tylko z danych, które są na stronie (bez ocen z Google).
+export const stats = [
+  { value: String(company.foundingYear), label: 'na rynku od' },
+  { value: String(referencesFull.reduce((n, g) => n + g.items.length, 0)), label: 'firm i instytucji w referencjach' },
+  { value: String(services.length), label: 'rodzajów zabudów w ofercie' },
 ];
