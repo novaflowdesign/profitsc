@@ -30,8 +30,8 @@ export const company = {
 export const mainPhone = company.phones[0];
 
 export const nav = [
-  { label: 'Dla firm', path: '/meble-dla-firm/' },
-  { label: 'Dla domu', path: '/dla-domu/' },
+  { label: 'Dla firm', path: '/meble-dla-firm/', all: 'Wszystkie zabudowy dla firm' },
+  { label: 'Dom i mieszkanie', path: '/dom-i-mieszkanie/', all: 'Wszystkie zabudowy do domu i mieszkania' },
   { label: 'Realizacje', path: '/realizacje/' },
   { label: 'O firmie', path: '/o-firmie/' },
   { label: 'Kontakt', path: '/kontakt/' },

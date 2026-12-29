@@ -10,7 +10,7 @@ import { href } from '../../lib/url';
 const all = (await getCollection('poradniki')).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
 const groups = [
   { label: 'Dla gabinetów i firm', items: all.filter((p) => p.data.grupa === 'firma') },
-  { label: 'Dla domu', items: all.filter((p) => p.data.grupa === 'dom') },
+  { label: 'Dom i mieszkanie', items: all.filter((p) => p.data.grupa === 'dom') },
 ];
 const crumbs = [{ label: 'Poradniki', path: '/poradniki/' }];
 ---

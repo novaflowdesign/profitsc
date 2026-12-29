@@ -9,7 +9,7 @@ export const GET: APIRoute = async ({ site }) => {
   const realizacje = await getCollection('realizacje');
   const poradniki = await getCollection('poradniki');
   const paths = !isProduction ? [] : [
-    '/', '/meble-dla-firm/', '/dla-domu/',
+    '/', '/meble-dla-firm/', '/dom-i-mieszkanie/',
     ...services.map((s) => `/${s.slug}/`),
     '/realizacje/', ...realizacje.map((r) => `/realizacje/${r.id}/`),
     '/poradniki/', ...poradniki.map((p) => `/poradniki/${p.id}/`),

@@ -30,7 +30,7 @@ const a = 'transition-colors hover:text-white';
         <ul class={col}>{servicesBusiness.map((s) => <li><a class={a} href={href(s.path)}>{s.label}</a></li>)}</ul>
       </div>
       <div>
-        <p class="eyebrow">Dla domu</p>
+        <p class="eyebrow">Dom i mieszkanie</p>
         <ul class={col}>{servicesHome.map((s) => <li><a class={a} href={href(s.path)}>{s.label}</a></li>)}</ul>
         <ul class={`${col} mt-8`}>{[...nav.slice(2), { label: 'Poradniki', path: '/poradniki/' }].map((s) => <li><a class={a} href={href(s.path)}>{s.label}</a></li>)}</ul>
       </div>

@@ -18,7 +18,7 @@ export function getStaticPaths() {
 interface Props { s: Service }
 const { s } = Astro.props;
 
-const hub = s.grupa === 'firma' ? { label: 'Dla firm', path: '/meble-dla-firm/' } : { label: 'Dla domu', path: '/dla-domu/' };
+const hub = s.grupa === 'firma' ? { label: 'Dla firm', path: '/meble-dla-firm/', all: 'Wszystkie zabudowy dla firm' } : { label: 'Dom i mieszkanie', path: '/dom-i-mieszkanie/', all: 'Wszystkie zabudowy do domu i mieszkania' };
 const path = `/${s.slug}/`;
 const crumbs = [hub, { label: s.label, path }];
 
@@ -26,7 +26,7 @@ const realizacje = (await getCollection('realizacje'))
   .filter((r) => s.kategorie.includes(r.data.kategoria))
   .sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
 const cover = realizacje[0];
-const guides = (await getCollection('poradniki')).filter((g) => g.data.usluga === path || (s.grupa === 'dom' && g.data.usluga === '/dla-domu/')).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
+const guides = (await getCollection('poradniki')).filter((g) => g.data.usluga === path || (s.grupa === 'dom' && g.data.usluga === '/dom-i-mieszkanie/')).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
 const siblings = services.filter((x) => x.grupa === s.grupa && x.slug !== s.slug);
 const schema = [
   breadcrumbSchema(Astro.site, crumbs),
@@ -179,7 +179,7 @@ const schema = [
       <h2 id="powiazane" class="text-[0.8125rem] font-semibold uppercase tracking-[0.14em] text-muted">{hub.label}: inne zabudowy</h2>
       <ul class="mt-5 flex flex-wrap gap-x-8 gap-y-3 text-[1.0625rem]">
         {siblings.map((x) => <li><a href={href(`/${x.slug}/`)} class="link">{x.label}</a></li>)}
-        <li><a href={href(hub.path)} class="link">Wszystkie zabudowy {hub.label.toLowerCase()}</a></li>
+        <li><a href={href(hub.path)} class="link">{hub.all}</a></li>
       </ul>
     </div>
   </nav>

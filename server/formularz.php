@@ -63,7 +63,7 @@ $kontakt = line('kontakt', 120);
 $strona = line('strona', 200);
 
 $errors = [];
-if (!in_array($rodzaj, ['firma', 'dom'], true)) $errors[] = 'wybierz, czy wycena jest dla firmy czy dla domu';
+if (!in_array($rodzaj, ['firma', 'dom'], true)) $errors[] = 'wybierz, czy wycena jest dla firmy czy dla domu lub mieszkania';
 if (mb_strlen($zakres) < 5) $errors[] = 'opisz krótko, co chcesz zrobić';
 if (mb_strlen($miejscowosc) < 2) $errors[] = 'podaj miejscowość';
 if (mb_strlen($imie) < 2) $errors[] = 'podaj imię';

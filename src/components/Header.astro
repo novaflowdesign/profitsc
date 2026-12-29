@@ -4,20 +4,20 @@ import { nav, mainPhone, servicesBusiness, servicesHome } from '../lib/site';
 import { href } from '../lib/url';
 import { services } from '../lib/services';
 const current = Astro.url.pathname;
-// Dział menu dla podstron: usługi należą do „Dla firm” / „Dla domu”, realizacje do „Realizacje”.
+// Dział menu dla podstron: usługi należą do „Dla firm” / „Dom i mieszkanie”, realizacje do „Realizacje”.
 const slug = current.replace(import.meta.env.BASE_URL, '/').split('/').filter(Boolean)[0] ?? '';
 const svc = services.find((s) => s.slug === slug);
-const section = svc ? (svc.grupa === 'firma' ? '/meble-dla-firm/' : '/dla-domu/') : `/${slug}/`;
-// Rozwijane podmenu dla „Dla firm” i „Dla domu”.
-const subFor = (path: string) => (path === '/meble-dla-firm/' ? servicesBusiness : path === '/dla-domu/' ? servicesHome : null);
+const section = svc ? (svc.grupa === 'firma' ? '/meble-dla-firm/' : '/dom-i-mieszkanie/') : `/${slug}/`;
+// Rozwijane podmenu dla „Dla firm” i „Dom i mieszkanie”.
+const subFor = (path: string) => (path === '/meble-dla-firm/' ? servicesBusiness : path === '/dom-i-mieszkanie/' ? servicesHome : null);
 const chevron = '<svg aria-hidden="true" viewBox="0 0 12 12" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>';
 const state = (path: string) => (current === href(path) ? 'page' : section === path ? 'true' : undefined);
 ---
 <header class="sticky top-0 z-40 border-b border-line bg-white">
   <div class="wrap flex h-16 items-center justify-between gap-6 md:h-20">
     <Logo />
-    <nav aria-label="Główne menu" class="hidden lg:block">
-      <ul class="flex items-center gap-9 text-[0.875rem] font-medium tracking-[0.01em]">
+    <nav aria-label="Główne menu" class="hidden xl:block">
+      <ul class="flex items-center gap-9 whitespace-nowrap text-[0.875rem] font-medium tracking-[0.01em]">
         {nav.map((item, i) => {
           const sub = subFor(item.path);
           return (
@@ -37,7 +37,7 @@ const state = (path: string) => (current === href(path) ? 'page' : section === p
                     {sub.map((s) => (
                       <li><a href={href(s.path)} class="block px-6 py-2.5 font-normal transition-colors hover:bg-alt hover:text-accent aria-[current]:text-accent" aria-current={current === href(s.path) ? 'page' : undefined}>{s.label}</a></li>
                     ))}
-                    <li class="mx-6 mt-2 border-t border-line pt-3 pb-1"><a href={href(item.path)} class="more text-[0.75rem]">Wszystkie zabudowy {item.label.toLowerCase()} <span aria-hidden="true">→</span></a></li>
+                    <li class="mx-6 mt-2 border-t border-line pt-3 pb-1"><a href={href(item.path)} class="more text-[0.75rem]">{item.all} <span aria-hidden="true">→</span></a></li>
                   </ul>
                 </div>
               )}
@@ -47,18 +47,18 @@ const state = (path: string) => (current === href(path) ? 'page' : section === p
       </ul>
     </nav>
     <div class="flex items-center gap-2 md:gap-5">
-      <a href={`tel:${mainPhone.tel}`} data-track="phone" class="hidden text-[0.9375rem] font-semibold md:inline-flex md:items-center md:gap-2">
+      <a href={`tel:${mainPhone.tel}`} data-track="phone" class="hidden whitespace-nowrap text-[0.9375rem] font-semibold md:inline-flex md:items-center md:gap-2">
         <svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>
         {mainPhone.display}
       </a>
       <a href={href('/kontakt/#wycena')} class="btn btn-primary btn-noarrow hidden min-h-11 px-6 sm:inline-flex">Wycena</a>
-      <button type="button" class="inline-flex h-11 w-11 items-center justify-center lg:hidden" aria-expanded="false" aria-controls="menu-mobile" data-menu-toggle>
+      <button type="button" class="inline-flex h-11 w-11 items-center justify-center xl:hidden" aria-expanded="false" aria-controls="menu-mobile" data-menu-toggle>
         <span class="sr-only">Menu</span>
         <svg aria-hidden="true" viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
       </button>
     </div>
   </div>
-  <nav id="menu-mobile" aria-label="Menu" class="hidden border-t border-line bg-white lg:hidden" data-menu>
+  <nav id="menu-mobile" aria-label="Menu" class="hidden border-t border-line bg-white xl:hidden" data-menu>
     <ul class="wrap flex flex-col py-3 text-lg">
       {nav.map((item, i) => {
         const sub = subFor(item.path);

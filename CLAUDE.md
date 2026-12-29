@@ -11,7 +11,7 @@ Pełny brief: `BRIEF.md` (poza repo). Strategia i układy: `notatki/` (poza repo
 - Kolory: biel `#FFFFFF`, tło sekcji `#F5F4F1`, linie `#E4E1DB`, tekst `#262624`, drugorzędny `#6B6862`, ciemne sekcje `#1B1B1A` (tekst `#B8B5AE`), akcent `#B3261E` (na ciemnym `#E0574F`), tylko w drobnych detalach. Kolory logo tylko w logo.
 - Zdjęcia: tymczasowo ze starej strony klienta (archive.org, `materialy/archiwum-zdjec/`), lekko odsycone. Wymiana na nowe zdjęcia od klienta = priorytet. Realizacje mają `zgodaKlienta: false`, dopóki klient nie potwierdzi.
 - Logo: znak narysowany w SVG (`src/components/Logo.astro`), napis składany Manrope. Brak wektora od klienta.
-- Menu: Dla firm · Dla domu · Realizacje · O firmie · Kontakt + [Wycena]. Na telefonie stały pasek Zadzwoń / Wycena.
+- Menu: Dla firm · Dom i mieszkanie · Realizacje · O firmie · Kontakt + [Wycena]. Na telefonie stały pasek Zadzwoń / Wycena.
 - Mapa strony i adresy: `notatki/strategia.md` (sekcje 3–4). Krótkie adresy bez polskich znaków, z ukośnikiem na końcu.
 - Formularz: PHP + PHPMailer SMTP (konfigurowalny nadawca), honeypot, czas wypełnienia, limit IP, ALTCHA. Bez Cloudflare.
 - Analityka: Google Ads + GA4 dopiero po zgodzie (Consent Mode v2). Własny baner po polsku.
@@ -27,7 +27,7 @@ Pełny brief: `BRIEF.md` (poza repo). Strategia i układy: `notatki/` (poza repo
 ## Struktura
 - Treść usług: `src/lib/services.ts` (szablon `src/pages/[usluga].astro`, huby przez `src/components/Hub.astro`).
 - Poradniki: `src/content/poradniki/*.md` (wartości we frontmatterze w cudzysłowach; braki jako `<mark class="todo">[DO UZUPEŁNIENIA: …]</mark>`; linki wewnętrzne od `/`, prefiks podglądu dodaje szablon).
-- Menu: „Dla firm” i „Dla domu” mają rozwijane podmenu (lista z `servicesBusiness` / `servicesHome` w `site.ts`).
+- Menu: „Dla firm” i „Dom i mieszkanie” mają rozwijane podmenu (lista z `servicesBusiness` / `servicesHome` w `site.ts`).
 - Serwer: `server/` (formularz PHP, ALTCHA, PHPMailer w `_lib/`, szablon `.htaccess`, przykład konfiguracji). Kopiowane do `dist/` tylko w buildzie produkcyjnym (`scripts/production.mjs`).
 - Analityka: identyfikatory w `analytics` w `src/lib/site.ts`; baner `src/components/Consent.astro`.
 - Wdrożenie: `WDROZENIE.md`.

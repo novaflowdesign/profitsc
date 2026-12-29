@@ -21,7 +21,7 @@ const html = (p.rendered?.html ?? '').replace(/href="\/(?!\/)/g, `href="${href('
 const path = `/poradniki/${p.id}/`;
 const crumbs = [{ label: 'Poradniki', path: '/poradniki/' }, { label: d.tytul, path }];
 const service = services.find((s) => `/${s.slug}/` === d.usluga);
-const serviceLabel = service?.label ?? (d.usluga === '/dla-domu/' ? 'Meble na wymiar do domu' : 'Meble na wymiar dla firm');
+const serviceLabel = service?.label ?? (d.usluga === '/dom-i-mieszkanie/' ? 'Meble na wymiar do domu i mieszkania' : 'Meble na wymiar dla firm');
 const more = all.filter((x) => x.id !== p.id && x.data.grupa === d.grupa).slice(0, 3);
 const dateLabel = d.data.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' });
 const article = {

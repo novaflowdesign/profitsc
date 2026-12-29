@@ -10,7 +10,7 @@ import { breadcrumbSchema } from '../../lib/schema';
 const all = (await getCollection('realizacje')).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
 const groups = [
   { id: 'firmy', label: 'Dla firm', items: all.filter((r) => r.data.grupa === 'firma') },
-  { id: 'dom', label: 'Dla domu', items: all.filter((r) => r.data.grupa === 'dom') },
+  { id: 'dom', label: 'Dom i mieszkanie', items: all.filter((r) => r.data.grupa === 'dom') },
 ];
 const crumbs = [{ label: 'Realizacje', path: '/realizacje/' }];
 ---

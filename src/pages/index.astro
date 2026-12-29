@@ -17,7 +17,7 @@ const featured = all.filter((r) => r.data.wyrozniona);
 const hero = featured[0];
 // Siatka pomija zdjęcie z hero, żeby się nie powtarzało.
 const grid = featured.slice(1, 4);
-// Kafle „dla firm / dla domu”: drugie ujęcie realizacji, jeśli jest; inaczej okładka innej niż hero.
+// Kafle „dla firm / dom i mieszkanie”: drugie ujęcie realizacji, jeśli jest; inaczej okładka innej niż hero.
 const coverFor = (g: 'firma' | 'dom') => {
   const r = all.find((x) => x.data.grupa === g && x.data.zdjecia.length) ?? all.find((x) => x.data.grupa === g && x.id !== hero?.id);
   return r?.data.zdjecia[0]?.src ?? r?.data.okladka;
@@ -71,7 +71,7 @@ const faq = [
     <div class="mt-12 grid gap-12 md:mt-16 md:grid-cols-2 md:gap-10">
       {[
         { label: 'Dla firm', title: 'Gabinety, salony, biura i hotele', text: 'Meble łatwe w utrzymaniu czystości, jeden wykonawca i jeden termin, faktura VAT.', items: servicesBusiness, cover: coverFor('firma'), fb: 'recepcja' as const, path: '/meble-dla-firm/' },
-        { label: 'Dla domu', title: 'Kuchnie, szafy i łazienki', text: 'Meble dopasowane do ścian, które nie zawsze są proste, i do tego, jak naprawdę mieszkasz.', items: servicesHome, cover: coverFor('dom'), fb: 'kuchnia' as const, path: '/dla-domu/' },
+        { label: 'Dom i mieszkanie', title: 'Kuchnie, szafy i łazienki', text: 'Meble dopasowane do ścian, które nie zawsze są proste, i do tego, jak naprawdę mieszkasz.', items: servicesHome, cover: coverFor('dom'), fb: 'kuchnia' as const, path: '/dom-i-mieszkanie/' },
       ].map((g) => (
         <article data-reveal>
           <a href={href(g.path)} class="img-zoom block" tabindex="-1" aria-hidden="true">

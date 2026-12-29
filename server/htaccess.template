@@ -36,7 +36,7 @@ AddDefaultCharset utf-8
   RewriteRule ^category/meble-na-wymiar-kuchenne-krakow-katowice/?$ /kuchnie-na-wymiar/ [R=301,L]
   RewriteRule ^(meble-na-wymiar-kuchenne-(chrzanow|katowice|krakow)|realizacje/kuchnie|nowoczesne-rozwiazania-kuchni|otwarta-kuchnia-na-salon)/?$ /kuchnie-na-wymiar/ [R=301,L]
   RewriteRule ^(kuchnia-[^/]+|agd-kuchni-ktory-sprzet-wybrac|czesto-popelniane-bledy-aranzacji-kuchni|dobrac-oswietlenie-kuchni|elektryczne-otwieranie-szafek-kuchennych|lakierowane-fronty-mebli-kuchennych-korzystac|meble-kuchenne-krakowkatowice-z-plyty-fornirowane-co-wybrac|montaz-blatu-kuchennego-na-jakiej-wysokosci-chrzanow|plyta-ceramiczna-gazowa-indukcyjna)/?$ /kuchnie-na-wymiar/ [R=301,L]
-  RewriteRule ^(a-moze-modne-meble-zywe-kolory-sypialni|czyszczenie-i-konserwacja-mebli-z-plyty-mdf|klasyczne-funkcjonalne-nowoczesne-meble|meble-z-dawnej-epoki-w-nowoczesnym-wnetrzu-krakow-katowice-chrzanow|moj-kawalek-podlogi|nowoczesne-projekty-mebli|grojec-nowoczesne-meble-na-wymiar|montaz-mebli-w-bel-pol-krakow|realizacja-pod-krakowem-w-nielepice|materiay)/?$ /dla-domu/ [R=301,L]
+  RewriteRule ^(a-moze-modne-meble-zywe-kolory-sypialni|czyszczenie-i-konserwacja-mebli-z-plyty-mdf|klasyczne-funkcjonalne-nowoczesne-meble|meble-z-dawnej-epoki-w-nowoczesnym-wnetrzu-krakow-katowice-chrzanow|moj-kawalek-podlogi|nowoczesne-projekty-mebli|grojec-nowoczesne-meble-na-wymiar|montaz-mebli-w-bel-pol-krakow|realizacja-pod-krakowem-w-nielepice|materiay)/?$ /dom-i-mieszkanie/ [R=301,L]
   RewriteRule ^realizacje/garderoby/?$ /szafy-i-garderoby/ [R=301,L]
   RewriteRule ^realizacje/lazienki/?$ /meble-lazienkowe-na-wymiar/ [R=301,L]
   RewriteRule ^realizacje/(meble-biurowe|sala-wykladowa)/?$ /meble-biurowe-na-wymiar/ [R=301,L]
