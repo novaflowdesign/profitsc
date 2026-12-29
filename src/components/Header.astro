@@ -33,11 +33,11 @@ const state = (path: string) => (current === href(path) ? 'page' : section === p
               </div>
               {sub && (
                 <div id={`podmenu-${i}`} class="invisible absolute top-full left-1/2 z-50 -translate-x-1/2 pt-5 opacity-0 transition-[opacity,visibility] duration-200 group-hover:visible group-hover:opacity-100 group-[.is-open]:visible group-[.is-open]:opacity-100">
-                  <ul class="w-72 border border-line bg-white py-3 shadow-[0_16px_40px_rgba(0,0,0,.08)]">
+                  <ul class="w-80 whitespace-normal border border-line bg-white py-3 shadow-[0_16px_40px_rgba(0,0,0,.08)]">
                     {sub.map((s) => (
                       <li><a href={href(s.path)} class="block px-6 py-2.5 font-normal transition-colors hover:bg-alt hover:text-accent aria-[current]:text-accent" aria-current={current === href(s.path) ? 'page' : undefined}>{s.label}</a></li>
                     ))}
-                    <li class="mx-6 mt-2 border-t border-line pt-3 pb-1"><a href={href(item.path)} class="more text-[0.75rem]">{item.all} <span aria-hidden="true">→</span></a></li>
+                    <li class="mx-6 mt-2 border-t border-line pt-3 pb-1"><a href={href(item.path)} class="more flex w-full justify-between gap-4 text-[0.75rem] leading-snug"><span>{item.all}</span> <span aria-hidden="true">→</span></a></li>
                   </ul>
                 </div>
               )}
