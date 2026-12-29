@@ -22,7 +22,7 @@ Pełny brief: `BRIEF.md` (poza repo). Strategia i układy: `notatki/` (poza repo
 - Bez gradientów, bez rzędów identycznych kart z ikonami, bez haseł typu „najwyższa jakość”.
 - Animacje subtelne, wyłączone przy `prefers-reduced-motion`. WCAG 2.2 AA, Lighthouse mobile 95+.
 - Linki wewnętrzne zawsze przez `href()` z `src/lib/url.ts` (obsługa `base` na Pages).
-- Przed commitem: `npm run build` i sprawdzenie wyniku. Commit/push dopiero po akceptacji użytkownika.
+- Przed commitem: `npm run build` i sprawdzenie wyniku. Po udanym buildzie od razu commit i push na `main` (podgląd się aktualizuje), bez pytania o zgodę (decyzja użytkownika z 2026-12-29). Paczka produkcyjna i wdrożenie na Zenbox nadal tylko na wyraźne polecenie.
 
 ## Struktura
 - Treść usług: `src/lib/services.ts` (szablon `src/pages/[usluga].astro`, huby przez `src/components/Hub.astro`).
