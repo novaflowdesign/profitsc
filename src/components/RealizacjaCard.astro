@@ -4,20 +4,27 @@ import Photo from './Photo.astro';
 import { kategoriaLabel } from '../lib/services';
 import { href } from '../lib/url';
 import { city } from '../lib/text';
-interface Props { r: CollectionEntry<'realizacje'>; imgClass?: string; sizes?: string; level?: 'h2' | 'h3' }
-const { r, imgClass = 'aspect-[4/3]', sizes = '(min-width: 768px) 33vw, 100vw', level = 'h3' } = Astro.props;
+interface Props { r: CollectionEntry<'realizacje'>; imgClass?: string; sizes?: string; level?: 'h2' | 'h3'; compact?: boolean }
+const { r, imgClass = 'aspect-[4/3]', sizes = '(min-width: 768px) 33vw, 100vw', level = 'h3', compact = false } = Astro.props;
 const H = level;
 ---
 <article data-reveal>
   <a href={href(`/realizacje/${r.id}/`)} class="group block">
     <div class="img-zoom relative">
       <Photo src={r.data.okladka} alt={r.data.okladkaAlt} class={imgClass} sizes={sizes} />
-      <span class="absolute top-4 left-4 bg-dark px-3 py-1.5 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-white">{kategoriaLabel[r.data.kategoria]}</span>
+      <span class={`absolute bg-dark font-semibold uppercase text-white ${compact ? 'top-2.5 left-2.5 px-2 py-1 text-[0.625rem] tracking-[0.12em] sm:top-3 sm:left-3' : 'top-4 left-4 px-3 py-1.5 text-[0.6875rem] tracking-[0.14em]'}`}>{kategoriaLabel[r.data.kategoria]}</span>
     </div>
-    <div class="mt-5 flex items-baseline justify-between gap-4">
-      <H class="text-[1.25rem] font-normal group-hover:hl">{r.data.tytul}</H>
-      <span class="shrink-0 text-[0.8125rem] text-muted">{city(r.data.miasto)}</span>
-    </div>
-    {r.data.materialy.length > 0 && <p class="mt-1.5 text-[0.875rem] text-muted">{r.data.materialy.join(' · ')}</p>}
+    {compact ? (
+      <div class="mt-3.5">
+        <H class="text-[0.9375rem] font-normal leading-snug group-hover:hl sm:text-[1.0625rem]">{r.data.tytul}</H>
+        {city(r.data.miasto) && <p class="mt-1 text-[0.8125rem] text-muted">{city(r.data.miasto)}</p>}
+      </div>
+    ) : (
+      <div class="mt-5 flex items-baseline justify-between gap-4">
+        <H class="text-[1.25rem] font-normal group-hover:hl">{r.data.tytul}</H>
+        <span class="shrink-0 text-[0.8125rem] text-muted">{city(r.data.miasto)}</span>
+      </div>
+    )}
+    {!compact && r.data.materialy.length > 0 && <p class="mt-1.5 text-[0.875rem] text-muted">{r.data.materialy.join(' · ')}</p>}
   </a>
 </article>

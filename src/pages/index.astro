@@ -21,7 +21,7 @@ const all = (await getCollection('realizacje')).sort((a, b) => a.data.kolejnosc 
 const featured = all.filter((r) => r.data.wyrozniona);
 const hero = featured[0];
 // Siatka pomija zdjęcie z hero, żeby się nie powtarzało.
-const grid = featured.slice(1, 4);
+const grid = featured.slice(1, 9);
 // Specjalizacje na stronie głównej. Zdjęcia od klienta (materialy/realizacje/), tymczasowe do czasu sesji.
 // [DO UZUPEŁNIENIA] zdjęcie gabinetu: na razie recepcja z folderu „biura”.
 const specs = [
@@ -111,13 +111,9 @@ const faq = [
       </div>
       <a href={href('/realizacje/')} class="more">Wszystkie realizacje <span aria-hidden="true">→</span></a>
     </div>
-    <div class="mt-12 grid gap-x-8 gap-y-14 md:mt-16 md:grid-cols-12">
-      {grid.length === 0 && <p class="md:col-span-12"><Todo note="realizacje ze zdjęciami" /></p>}
-      {grid.map((r, i) => (
-        <div class={i === 0 ? 'md:col-span-7 md:row-span-2' : 'md:col-span-5'}>
-          <RealizacjaCard r={r} imgClass={i === 0 ? 'aspect-[4/3] md:aspect-[4/5]' : 'aspect-[4/3]'} sizes={i === 0 ? '(min-width: 768px) 58vw, 100vw' : '(min-width: 768px) 42vw, 100vw'} />
-        </div>
-      ))}
+    <div class="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 md:mt-16 lg:grid-cols-4 lg:gap-y-12">
+      {grid.length === 0 && <p class="col-span-full"><Todo note="realizacje ze zdjęciami" /></p>}
+      {grid.map((r) => <RealizacjaCard r={r} compact imgClass="aspect-[4/3]" sizes="(min-width: 1024px) 25vw, 50vw" />)}
     </div>
   </section>
 
