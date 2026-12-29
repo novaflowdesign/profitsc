@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import Todo from '../components/Todo.astro';
+import { company } from '../lib/site';
+import { breadcrumbSchema } from '../lib/schema';
+
+const crumbs = [{ label: 'Kontakt', path: '/kontakt/' }];
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${company.name}, ${company.street}, ${company.postalCode} ${company.city}`)}`;
+const label = 'text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-muted';
+---
+<Base
+  title="Kontakt i wycena | Profit S.C., meble na wymiar Chrzanów"
+  description={`Zapytaj o wycenę mebli na wymiar. Tel. ${company.phones[0].display}, e-mail ${company.email}. Profit S.C., ${company.street}, ${company.postalCode} ${company.city}.`}
+  schema={[breadcrumbSchema(Astro.site, crumbs)]}
+>
+  <section class="wrap pt-8 md:pt-12" aria-labelledby="h1">
+    <Breadcrumbs items={crumbs} />
+    <div class="mt-10 grid gap-14 md:mt-14 md:grid-cols-12 md:gap-16">
+      <div class="md:col-span-5">
+        <p class="eyebrow">Kontakt</p>
+        <h1 id="h1" class="h-display mt-5">Porozmawiajmy o&nbsp;Twoich meblach</h1>
+        <p class="lead mt-6">Zadzwoń albo napisz kilka zdań w formularzu. Oddzwonimy, dopytamy o szczegóły i umówimy pomiar. <Todo note="czas odpowiedzi" /></p>
+
+        <div class="mt-12 border-t border-line">
+          <div class="border-b border-line py-6">
+            <p class={label}>Telefon</p>
+            <ul class="mt-3 space-y-1">
+              {company.phones.map((p, i) => (
+                <li><a href={`tel:${p.tel}`} data-track="phone" class={i === 0 ? 'text-[2rem] font-light hover:text-accent' : 'text-[1.25rem] font-light hover:text-accent'}>{p.display}</a></li>
+              ))}
+            </ul>
+          </div>
+          <div class="border-b border-line py-6">
+            <p class={label}>E-mail</p>
+            <a href={`mailto:${company.email}`} data-track="email" class="mt-3 inline-block break-all text-[1.125rem] hover:text-accent">{company.email}</a>
+          </div>
+          <div class="border-b border-line py-6">
+            <p class={label}>Zakład</p>
+            <address class="mt-3 not-italic">{company.name}<br />{company.street}<br />{company.postalCode} {company.city}</address>
+            <a href={mapsUrl} rel="noopener" class="more mt-4">Otwórz w Mapach Google <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="border-b border-line py-6">
+            <p class={label}>Godziny</p>
+            <p class="mt-3">{company.hours ?? <Todo note="godziny pracy, takie same jak w Profilu Firmy w Google" />}</p>
+            <p class="mt-2 text-[0.9375rem] text-muted">Pomiar i wizytę w zakładzie umawiamy telefonicznie. <Todo note="potwierdzić" /></p>
+          </div>
+          <div class="py-6">
+            <p class={label}>Gdzie pracujemy</p>
+            <p class="mt-3 text-muted">{company.serviceArea}.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="wycena" class="md:col-span-7">
+        <div class="bg-alt p-6 sm:p-10">
+          <h2 class="text-[1.625rem] md:text-[1.875rem]">Zapytanie o wycenę</h2>
+          <p class="mt-2 mb-8 text-muted">Pięć pól, około minuty.</p>
+          <QuoteForm idPrefix="kontakt" source="/kontakt/" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="dane" class="wrap py-20 md:py-28">
+    <h2 id="dane" class="text-[1.625rem] md:text-[1.875rem]">Dane firmy</h2>
+    <dl class="mt-8 grid gap-x-10 border-t border-line text-[0.9375rem] sm:grid-cols-2 lg:grid-cols-4">
+      <div class="border-b border-line py-4"><dt class="text-muted">Nazwa</dt><dd class="mt-1">{company.legalName}</dd></div>
+      <div class="border-b border-line py-4"><dt class="text-muted">Adres</dt><dd class="mt-1">{company.street}, {company.postalCode} {company.city}</dd></div>
+      <div class="border-b border-line py-4"><dt class="text-muted">NIP</dt><dd class="mt-1">{company.nip}</dd></div>
+      <div class="border-b border-line py-4"><dt class="text-muted">REGON</dt><dd class="mt-1">{company.regon}</dd></div>
+    </dl>
+  </section>
+</Base>

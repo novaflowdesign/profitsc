@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import RealizacjaCard from '../../components/RealizacjaCard.astro';
+import QuoteSection from '../../components/QuoteSection.astro';
+import Todo from '../../components/Todo.astro';
+import { breadcrumbSchema } from '../../lib/schema';
+
+const all = (await getCollection('realizacje')).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
+const groups = [
+  { id: 'firmy', label: 'Dla firm', items: all.filter((r) => r.data.grupa === 'firma') },
+  { id: 'dom', label: 'Dla domu', items: all.filter((r) => r.data.grupa === 'dom') },
+];
+const crumbs = [{ label: 'Realizacje', path: '/realizacje/' }];
+---
+<Base
+  title="Realizacje: meble na wymiar dla firm i domów | Profit S.C."
+  description="Realizacje Profit S.C.: zabudowy gabinetów, recepcje, meble hotelowe, kuchnie, szafy i łazienki na wymiar. Opis potrzeby, rozwiązania i materiałów przy każdym projekcie."
+  schema={[breadcrumbSchema(Astro.site, crumbs)]}
+>
+  <PageHead crumbs={crumbs} eyebrow="Realizacje" title="Meble, które zrobiliśmy" lead="Każda realizacja to konkretne wnętrze: czego potrzebował klient, co zaprojektowaliśmy i z jakich materiałów." cta={false}>
+    <nav aria-label="Grupy realizacji" class="mt-9 flex flex-wrap gap-3">
+      {groups.map((g) => <a href={`#${g.id}`} class="btn btn-ghost btn-noarrow min-h-11 px-5">{g.label} <span class="ml-2 text-muted">{g.items.length}</span></a>)}
+    </nav>
+  </PageHead>
+
+  {groups.map((g) => (
+    <section id={g.id} aria-labelledby={`${g.id}-h`} class="wrap pt-20 md:pt-28">
+      <h2 id={`${g.id}-h`} class="h-section border-t border-line pt-10">{g.label}</h2>
+      {g.items.length > 0 ? (
+        <div class="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+          {g.items.map((r) => <RealizacjaCard r={r} />)}
+        </div>
+      ) : (
+        <p class="mt-8 text-muted"><Todo note={`realizacje: ${g.label.toLowerCase()}`} /></p>
+      )}
+    </section>
+  ))}
+
+  <QuoteSection idPrefix="realizacje" source="/realizacje/" title="Masz podobne wnętrze?" />
+</Base>

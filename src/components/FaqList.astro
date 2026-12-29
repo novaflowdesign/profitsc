@@ -1,0 +1,28 @@
+---
+import type { Faq } from '../lib/services';
+import Todo from './Todo.astro';
+interface Props { items: Faq[]; title?: string; eyebrow?: string }
+const { items, title = 'Zanim zadzwonisz', eyebrow = 'Pytania' } = Astro.props;
+---
+<section aria-labelledby="faq" class="wrap pt-20 md:pt-32">
+  <div class="grid gap-10 md:grid-cols-12">
+    <div class="md:col-span-4">
+      <p class="eyebrow">{eyebrow}</p>
+      <h2 id="faq" class="h-section mt-5">{title}</h2>
+    </div>
+    <div class="md:col-span-8">
+      {items.map((f) => (
+        <details class="group border-b border-line first:border-t">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-[1.0625rem] font-medium [&::-webkit-details-marker]:hidden">
+            {f.q}
+            <span aria-hidden="true" class="text-xl font-light text-muted transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <div class="max-w-prose pb-7 text-muted">
+            {f.a && <p>{f.a}</p>}
+            {f.todo && <p class={f.a ? 'mt-2' : ''}><Todo note={f.todo} /></p>}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

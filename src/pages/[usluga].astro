@@ -1,0 +1,176 @@
+---
+// Szablon strony usługi (landing dla reklam i wyszukiwarki). Treść: src/lib/services.ts.
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import RealizacjaCard from '../components/RealizacjaCard.astro';
+import Steps from '../components/Steps.astro';
+import FaqList from '../components/FaqList.astro';
+import QuoteSection from '../components/QuoteSection.astro';
+import Todo from '../components/Todo.astro';
+import { services, quotes, references, type Service } from '../lib/services';
+import { breadcrumbSchema, serviceSchema } from '../lib/schema';
+import { href } from '../lib/url';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { usluga: s.slug }, props: { s } }));
+}
+interface Props { s: Service }
+const { s } = Astro.props;
+
+const hub = s.grupa === 'firma' ? { label: 'Dla firm', path: '/meble-dla-firm/' } : { label: 'Dla domu', path: '/dla-domu/' };
+const path = `/${s.slug}/`;
+const crumbs = [hub, { label: s.label, path }];
+
+const realizacje = (await getCollection('realizacje'))
+  .filter((r) => s.kategorie.includes(r.data.kategoria))
+  .sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
+const cover = realizacje[0];
+const siblings = services.filter((x) => x.grupa === s.grupa && x.slug !== s.slug);
+const schema = [
+  breadcrumbSchema(Astro.site, crumbs),
+  serviceSchema(Astro.site, { name: s.h1, description: s.description, path, serviceType: s.serviceType, area: s.grupa === 'firma' ? 'polska' : 'lokalnie' }),
+];
+---
+<Base title={s.title} description={s.description} schema={schema}>
+  <PageHead crumbs={crumbs} eyebrow={s.eyebrow} title={s.h1} lead={s.lead} image={cover?.data.okladka} imageAlt={cover?.data.okladkaAlt} fallback={s.fallback} />
+
+  <!-- DLA KOGO -->
+  <section aria-labelledby="dla-kogo" class="wrap pt-20 md:pt-32">
+    <div class="grid gap-10 md:grid-cols-12">
+      <div class="md:col-span-4">
+        <p class="eyebrow">Dla kogo</p>
+        <h2 id="dla-kogo" class="h-section mt-5">Komu to robimy</h2>
+      </div>
+      <ul class="border-t border-line md:col-span-8">
+        {s.forWho.map((w) => <li class="border-b border-line py-5 text-[1.0625rem] first-letter:uppercase">{w}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- REALIZACJE Z TEJ KATEGORII -->
+  <section aria-labelledby="realizacje" class="wrap pt-24 md:pt-36">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="eyebrow">Realizacje</p>
+        <h2 id="realizacje" class="h-section mt-5">Przykłady naszej pracy</h2>
+      </div>
+      <a href={href('/realizacje/')} class="more">Wszystkie realizacje <span aria-hidden="true">→</span></a>
+    </div>
+    {realizacje.length > 0 ? (
+      <div class="mt-12 grid gap-x-8 gap-y-14 md:mt-16 md:grid-cols-3">
+        {realizacje.slice(0, 3).map((r) => <RealizacjaCard r={r} />)}
+      </div>
+    ) : (
+      <p class="mt-10 max-w-xl text-muted"><Todo note={`2–3 realizacje: ${s.label.toLowerCase()} (zdjęcia + opis)`} /></p>
+    )}
+  </section>
+
+  <!-- ZAKRES -->
+  <section aria-labelledby="zakres" class="wrap pt-24 md:pt-36">
+    <div class="max-w-2xl">
+      <p class="eyebrow">Zakres</p>
+      <h2 id="zakres" class="h-section mt-5">{s.scopeTitle}</h2>
+    </div>
+    <div class="mt-12 grid gap-x-16 gap-y-12 md:mt-16 md:grid-cols-2">
+      {s.scope.map((it, i) => (
+        <div class="border-t border-line pt-6" data-reveal>
+          <span class="text-[0.8125rem] font-semibold tracking-[0.14em] text-accent" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="mt-3 text-[1.375rem] font-normal">{it.t}</h3>
+          <p class="mt-3 max-w-prose text-muted">{it.d}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- MATERIAŁY (+ projekt) -->
+  <section aria-labelledby="materialy" class="mt-24 bg-alt md:mt-36">
+    <div class="wrap grid gap-12 py-20 md:grid-cols-12 md:gap-16 md:py-28">
+      <div class="md:col-span-4">
+        <p class="eyebrow">Materiały i okucia</p>
+        <h2 id="materialy" class="h-section mt-5">Z czego robimy</h2>
+        {s.materialsTodo && <p class="mt-6 text-muted"><Todo note={s.materialsTodo} /></p>}
+      </div>
+      <dl class="border-t border-line md:col-span-8">
+        {s.materials.map((m) => (
+          <div class="grid gap-2 border-b border-line py-6 sm:grid-cols-[12rem_1fr] sm:gap-8">
+            <dt class="font-semibold">{m.t}</dt>
+            <dd class="text-muted">{m.d}</dd>
+          </div>
+        ))}
+      </dl>
+      {s.extra && (
+        <>
+          <div class="md:col-span-4 md:pt-10">
+            <h2 class="text-[1.625rem] md:text-[1.875rem]">{s.extraTitle}</h2>
+          </div>
+          <dl class="border-t border-line md:col-span-8 md:mt-10">
+            {s.extra.map((m) => (
+              <div class="grid gap-2 border-b border-line py-6 sm:grid-cols-[12rem_1fr] sm:gap-8">
+                <dt class="font-semibold">{m.t}</dt>
+                <dd class="text-muted">{m.d}</dd>
+              </div>
+            ))}
+          </dl>
+        </>
+      )}
+    </div>
+  </section>
+
+  <Steps ctaHref="#wycena" />
+
+  <!-- CENA, GWARANCJA -->
+  <section aria-labelledby="cena" class="wrap pt-20 md:pt-32">
+    <div class="grid gap-10 md:grid-cols-12">
+      <div class="md:col-span-4">
+        <p class="eyebrow">Cena</p>
+        <h2 id="cena" class="h-section mt-5">Od czego zależy cena</h2>
+      </div>
+      <div class="md:col-span-8">
+        <ul class="border-t border-line">
+          {s.priceFactors.map((p) => <li class="flex gap-4 border-b border-line py-4"><span aria-hidden="true" class="mt-[0.7em] h-px w-4 shrink-0 bg-accent"></span><span class="first-letter:uppercase">{p}</span></li>)}
+        </ul>
+        <p class="mt-8 max-w-prose text-muted">Dokładną wycenę przygotowujemy po pomiarze i wyborze materiałów. Na pierwszą rozmowę wystarczy opis albo szkic z wymiarami.</p>
+        <p class="mt-4 max-w-prose text-muted"><span class="font-semibold text-ink">Gwarancja i serwis:</span> <Todo note="okres gwarancji, serwis po montażu" /></p>
+      </div>
+    </div>
+  </section>
+
+  {s.grupa === 'firma' && (
+    <section aria-labelledby="zaufanie" class="wrap pt-20 md:pt-32">
+      <div class="grid gap-12 border-t border-line pt-14 md:grid-cols-12 md:gap-16">
+        <div class="md:col-span-4">
+          <p class="eyebrow">Referencje</p>
+          <h2 id="zaufanie" class="mt-5 text-[1.625rem] md:text-[1.875rem]">Pracowaliśmy m.in. dla</h2>
+          <p class="mt-4 text-[0.9375rem] text-muted"><Todo note="potwierdzić listę i opinie" /></p>
+        </div>
+        <div class="md:col-span-8">
+          <p class="text-[0.9375rem] leading-loose text-muted">{references.join(' · ')}</p>
+          <div class="mt-10 grid gap-10 sm:grid-cols-2">
+            {quotes.map((q) => (
+              <figure>
+                <blockquote class="text-[1.0625rem] font-light leading-relaxed">„{q.text}”</blockquote>
+                <figcaption class="mt-4 text-[0.8125rem]"><span class="font-semibold">{q.who}</span><span class="text-muted"> · {q.org}</span></figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <FaqList items={s.faq} />
+
+  <!-- POWIĄZANE -->
+  <nav aria-labelledby="powiazane" class="wrap pt-20 md:pt-28">
+    <div class="border-t border-line pt-10">
+      <h2 id="powiazane" class="text-[0.8125rem] font-semibold uppercase tracking-[0.14em] text-muted">{hub.label}: inne zabudowy</h2>
+      <ul class="mt-5 flex flex-wrap gap-x-8 gap-y-3 text-[1.0625rem]">
+        {siblings.map((x) => <li><a href={href(`/${x.slug}/`)} class="link">{x.label}</a></li>)}
+        <li><a href={href(hub.path)} class="link">Wszystkie zabudowy {hub.label.toLowerCase()}</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <QuoteSection idPrefix="usluga" defaultType={s.grupa} source={path} title={s.grupa === 'firma' ? 'Opowiedz o swoim wnętrzu' : 'Opowiedz, co chcesz zrobić'} />
+</Base>

@@ -1,0 +1,23 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Photo from './Photo.astro';
+import { kategoriaLabel } from '../lib/services';
+import { href } from '../lib/url';
+import { city } from '../lib/text';
+interface Props { r: CollectionEntry<'realizacje'>; imgClass?: string; sizes?: string; level?: 'h2' | 'h3' }
+const { r, imgClass = 'aspect-[4/3]', sizes = '(min-width: 768px) 33vw, 100vw', level = 'h3' } = Astro.props;
+const H = level;
+---
+<article data-reveal>
+  <a href={href(`/realizacje/${r.id}/`)} class="group block">
+    <div class="img-zoom relative">
+      <Photo src={r.data.okladka} alt={r.data.okladkaAlt} class={imgClass} sizes={sizes} />
+      <span class="absolute top-4 left-4 bg-dark px-3 py-1.5 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-white">{kategoriaLabel[r.data.kategoria]}</span>
+    </div>
+    <div class="mt-5 flex items-baseline justify-between gap-4">
+      <H class="text-[1.25rem] font-normal group-hover:text-accent">{r.data.tytul}</H>
+      <span class="shrink-0 text-[0.8125rem] text-muted">{city(r.data.miasto)}</span>
+    </div>
+    {r.data.materialy.length > 0 && <p class="mt-1.5 text-[0.875rem] text-muted">{r.data.materialy.join(' · ')}</p>}
+  </a>
+</article>

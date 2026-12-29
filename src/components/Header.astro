@@ -2,7 +2,13 @@
 import Logo from './Logo.astro';
 import { nav, mainPhone } from '../lib/site';
 import { href } from '../lib/url';
+import { services } from '../lib/services';
 const current = Astro.url.pathname;
+// Dział menu dla podstron: usługi należą do „Dla firm” / „Dla domu”, realizacje do „Realizacje”.
+const slug = current.replace(import.meta.env.BASE_URL, '/').split('/').filter(Boolean)[0] ?? '';
+const svc = services.find((s) => s.slug === slug);
+const section = svc ? (svc.grupa === 'firma' ? '/meble-dla-firm/' : '/dla-domu/') : `/${slug}/`;
+const state = (path: string) => (current === href(path) ? 'page' : section === path ? 'true' : undefined);
 ---
 <header class="sticky top-0 z-40 border-b border-line bg-white">
   <div class="wrap flex h-16 items-center justify-between gap-6 md:h-20">
@@ -10,7 +16,7 @@ const current = Astro.url.pathname;
     <nav aria-label="Główne menu" class="hidden lg:block">
       <ul class="flex items-center gap-9 text-[0.875rem] font-medium tracking-[0.01em]">
         {nav.map((item) => (
-          <li><a href={href(item.path)} class="py-2 transition-colors hover:text-accent aria-[current=page]:text-accent" aria-current={current === href(item.path) ? 'page' : undefined}>{item.label}</a></li>
+          <li><a href={href(item.path)} class="py-2 transition-colors hover:text-accent aria-[current]:text-accent" aria-current={state(item.path)}>{item.label}</a></li>
         ))}
       </ul>
     </nav>

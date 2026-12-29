@@ -1,0 +1,19 @@
+---
+import type { Crumb } from '../lib/schema';
+import { href } from '../lib/url';
+interface Props { items: Crumb[] }
+const { items } = Astro.props;
+const all = [{ label: 'Strona główna', path: '/' }, ...items];
+---
+<nav aria-label="Okruszki" class="text-[0.8125rem] text-muted">
+  <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
+    {all.map((c, i) => (
+      <li class="flex items-center gap-2">
+        {i > 0 && <span aria-hidden="true" class="text-line">/</span>}
+        {i < all.length - 1
+          ? <a href={href(c.path)} class="hover:text-ink">{c.label}</a>
+          : <span aria-current="page" class="text-ink">{c.label}</span>}
+      </li>
+    ))}
+  </ol>
+</nav>

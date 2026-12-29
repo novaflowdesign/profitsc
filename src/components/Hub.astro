@@ -1,0 +1,124 @@
+---
+// Strona zbiorcza grupy usług (Dla firm / Dla domu).
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHead from './PageHead.astro';
+import RealizacjaCard from './RealizacjaCard.astro';
+import Steps from './Steps.astro';
+import FaqList from './FaqList.astro';
+import QuoteSection from './QuoteSection.astro';
+import Todo from './Todo.astro';
+import { services, quotes, references, type Faq, type Item } from '../lib/services';
+import { breadcrumbSchema } from '../lib/schema';
+import { href } from '../lib/url';
+
+interface Props {
+  grupa: 'firma' | 'dom';
+  path: string;
+  label: string;
+  title: string;
+  description: string;
+  eyebrow: string;
+  h1: string;
+  lead: string;
+  whyTitle: string;
+  why: (Item & { todo?: string })[];
+  faq: Faq[];
+  extra?: { title: string; text: string; todo?: string };
+}
+const p = Astro.props;
+const list = services.filter((s) => s.grupa === p.grupa);
+const realizacje = (await getCollection('realizacje')).filter((r) => r.data.grupa === p.grupa).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
+const cover = realizacje.find((r) => r.data.zdjecia.length)?.data.zdjecia[0] ?? (realizacje[0] && { src: realizacje[0].data.okladka, alt: realizacje[0].data.okladkaAlt });
+const crumbs = [{ label: p.label, path: p.path }];
+---
+<Base title={p.title} description={p.description} schema={[breadcrumbSchema(Astro.site, crumbs)]}>
+  <PageHead crumbs={crumbs} eyebrow={p.eyebrow} title={p.h1} lead={p.lead} image={cover?.src} imageAlt={cover?.alt} fallback={p.grupa === 'firma' ? 'recepcja' : 'kuchnia'} />
+
+  <!-- USŁUGI -->
+  <section aria-labelledby="uslugi" class="wrap pt-20 md:pt-32">
+    <div class="max-w-2xl">
+      <p class="eyebrow">Zakres</p>
+      <h2 id="uslugi" class="h-section mt-5">Co robimy</h2>
+    </div>
+    <ul class="mt-12 border-t border-line md:mt-16">
+      {list.map((s, i) => (
+        <li class="border-b border-line">
+          <a href={href(`/${s.slug}/`)} class="group grid gap-3 py-8 md:grid-cols-12 md:items-baseline md:gap-8 md:py-10">
+            <span class="text-[0.8125rem] font-semibold tracking-[0.14em] text-accent md:col-span-1" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="text-[1.5rem] transition-colors group-hover:text-accent md:col-span-4 md:text-[1.875rem]">{s.label}</h3>
+            <p class="text-muted md:col-span-6">{s.lead}</p>
+            <span class="hidden text-right text-xl transition-transform group-hover:translate-x-1 md:col-span-1 md:block" aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    {p.extra && (
+      <div class="mt-10 grid gap-3 md:grid-cols-12 md:gap-8">
+        <h3 class="text-[1.25rem] font-normal md:col-span-4 md:col-start-2">{p.extra.title}</h3>
+        <p class="text-muted md:col-span-6">{p.extra.text} {p.extra.todo && <Todo note={p.extra.todo} />}</p>
+      </div>
+    )}
+  </section>
+
+  <!-- DLACZEGO -->
+  <section aria-labelledby="dlaczego" class="mt-24 bg-alt md:mt-36">
+    <div class="wrap grid gap-12 py-20 md:grid-cols-12 md:gap-16 md:py-28">
+      <div class="md:col-span-4">
+        <p class="eyebrow">Jak to wygląda</p>
+        <h2 id="dlaczego" class="h-section mt-5">{p.whyTitle}</h2>
+      </div>
+      <dl class="border-t border-line md:col-span-8">
+        {p.why.map((m) => (
+          <div class="grid gap-2 border-b border-line py-6 sm:grid-cols-[13rem_1fr] sm:gap-8">
+            <dt class="font-semibold">{m.t}</dt>
+            <dd class="text-muted">{m.d} {m.todo && <Todo note={m.todo} />}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- REALIZACJE -->
+  <section aria-labelledby="realizacje" class="wrap pt-24 md:pt-36">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="eyebrow">Realizacje</p>
+        <h2 id="realizacje" class="h-section mt-5">Przykłady naszej pracy</h2>
+      </div>
+      <a href={href(`/realizacje/#${p.grupa === 'firma' ? 'firmy' : 'dom'}`)} class="more">Wszystkie realizacje <span aria-hidden="true">→</span></a>
+    </div>
+    {realizacje.length > 0 ? (
+      <div class="mt-12 grid gap-x-8 gap-y-14 md:mt-16 md:grid-cols-3">
+        {realizacje.slice(0, 3).map((r) => <RealizacjaCard r={r} />)}
+      </div>
+    ) : <p class="mt-10 text-muted"><Todo note="realizacje" /></p>}
+  </section>
+
+  {p.grupa === 'firma' && (
+    <section aria-labelledby="zaufanie" class="wrap pt-20 md:pt-32">
+      <div class="grid gap-12 border-t border-line pt-14 md:grid-cols-12 md:gap-16">
+        <div class="md:col-span-4">
+          <p class="eyebrow">Referencje</p>
+          <h2 id="zaufanie" class="mt-5 text-[1.625rem] md:text-[1.875rem]">Pracowaliśmy m.in. dla</h2>
+          <p class="mt-4 text-[0.9375rem] text-muted"><Todo note="potwierdzić listę i opinie" /></p>
+        </div>
+        <div class="md:col-span-8">
+          <p class="text-[0.9375rem] leading-loose text-muted">{references.join(' · ')}</p>
+          <div class="mt-10 grid gap-10 sm:grid-cols-2">
+            {quotes.map((q) => (
+              <figure>
+                <blockquote class="text-[1.0625rem] font-light leading-relaxed">„{q.text}”</blockquote>
+                <figcaption class="mt-4 text-[0.8125rem]"><span class="font-semibold">{q.who}</span><span class="text-muted"> · {q.org}</span></figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <div class="mt-24 md:mt-36"><Steps ctaHref="#wycena" /></div>
+  <FaqList items={p.faq} />
+  <QuoteSection idPrefix="hub" defaultType={p.grupa} source={p.path} />
+</Base>
