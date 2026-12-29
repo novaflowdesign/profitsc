@@ -10,7 +10,6 @@ import FaqList from '../components/FaqList.astro';
 import QuoteSection from '../components/QuoteSection.astro';
 import { company, servicesBusiness, servicesHome } from '../lib/site';
 import { references, quotes } from '../lib/services';
-import { city } from '../lib/text';
 import { href } from '../lib/url';
 
 const all = (await getCollection('realizacje')).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
@@ -60,7 +59,6 @@ const faq = [
         </div>
       </div>
     </div>
-    {hero && <p class="wrap mt-3 text-right text-[0.8125rem] text-muted md:absolute md:inset-x-0 md:top-5 md:mt-0"><a href={href(`/realizacje/${hero.id}/`)} class="md:bg-dark/75 md:px-3 md:py-1.5 md:text-white md:hover:bg-dark">{hero.data.tytul}{city(hero.data.miasto) && `, ${city(hero.data.miasto)}`}</a></p>}
   </section>
 
   <!-- DLA KOGO: firmy pierwsze -->
