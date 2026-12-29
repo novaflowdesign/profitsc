@@ -1,7 +1,7 @@
 ---
 tytul: "Lada recepcyjna – wymiary, wysokości i miejsce dla osoby na wózku"
-tytulSeo: "Lada recepcyjna – wymiary, wysokość blatu i nadstawki, dostępność dla wózka"
-opis: "Jakie wymiary powinna mieć lada recepcyjna: wysokość blatu roboczego i nadstawki, głębokość, miejsce na sprzęt i obniżony fragment dla osoby na wózku. Poradnik przed zamówieniem recepcji."
+tytulSeo: "Lada recepcyjna: wymiary, wysokość blatu i nadstawki"
+opis: "Jakie wymiary powinna mieć lada recepcyjna: wysokość blatu i nadstawki, głębokość, miejsce na sprzęt i obniżony fragment dla osoby na wózku."
 lead: "Lada recepcyjna ma dwie strony: dla osoby, która przy niej pracuje cały dzień, i dla klienta, który podchodzi na chwilę. Wymiary trzeba dopasować do obu."
 grupa: firma
 usluga: /lady-recepcyjne/

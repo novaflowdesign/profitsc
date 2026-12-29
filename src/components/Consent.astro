@@ -32,7 +32,7 @@ const btn = 'btn min-h-11 flex-1 px-4 text-[0.75rem]';
       <button type="button" class={`${btn} btn-ghost btn-noarrow`} data-consent-choice="none">Odrzucam</button>
       <button type="button" class={`${btn} btn-primary btn-noarrow`} data-consent-choice="all">Akceptuję</button>
     </div>
-    <button type="button" class="mt-3 text-[0.8125rem] text-muted underline underline-offset-4 hover:text-ink" aria-expanded="false" data-consent-more>Ustawienia</button>
+    <button type="button" class="mt-3 inline-block py-0.5 text-[0.8125rem] text-muted underline underline-offset-4 hover:text-ink" aria-expanded="false" data-consent-more>Ustawienia</button>
     {!configured && <p class="mt-3 text-[0.75rem] text-muted">Podgląd: identyfikatory Google nie są jeszcze ustawione, nic się nie ładuje.</p>}
   </div>
 )}
@@ -91,7 +91,19 @@ const btn = 'btn min-h-11 flex-1 px-4 text-[0.75rem]';
     const c: Choice = { v: 1, analytics, ads, ts: Date.now() };
     try { localStorage.setItem(KEY, JSON.stringify(c)); } catch {}
     if (box) box.hidden = true;
+    pad();
     apply(c);
+    returnTo?.focus(); returnTo = null;
+  }
+
+  // Baner nie może zasłaniać elementu z fokusem (WCAG 2.4.11): przewijanie omija jego wysokość.
+  let returnTo: HTMLElement | null = null;
+  function pad() {
+    const root = document.documentElement.style;
+    if (!box || box.hidden) { root.removeProperty('scroll-padding-bottom'); document.body.style.removeProperty('padding-bottom'); return; }
+    const h = Math.ceil(innerHeight - box.getBoundingClientRect().top) + 16;
+    root.setProperty('scroll-padding-bottom', `${h}px`);
+    document.body.style.paddingBottom = `${h}px`; // koniec strony da się przewinąć ponad baner
   }
 
   if (box && cfg) {
@@ -106,14 +118,17 @@ const btn = 'btn min-h-11 flex-1 px-4 text-[0.75rem]';
       more.setAttribute('aria-expanded', String(withDetails));
       more.textContent = withDetails ? 'Zapisz wybór' : 'Ustawienia';
       box.hidden = false;
+      pad();
     };
+    new ResizeObserver(pad).observe(box);
+    addEventListener('resize', pad);
     box.querySelectorAll<HTMLButtonElement>('[data-consent-choice]').forEach((b) =>
       b.addEventListener('click', () => (b.dataset.consentChoice === 'all' ? save(true, true) : save(false, false))));
     more.addEventListener('click', () => {
       if (more.getAttribute('aria-expanded') === 'true') save(inputs.analytics.checked, inputs.ads.checked);
       else open(true);
     });
-    document.querySelectorAll('[data-consent-open]').forEach((b) => b.addEventListener('click', () => { open(true); box.querySelector('h2')?.scrollIntoView({ block: 'nearest' }); }));
+    document.querySelectorAll<HTMLElement>('[data-consent-open]').forEach((b) => b.addEventListener('click', () => { returnTo = b; open(true); inputs.analytics.focus({ preventScroll: true }); box.querySelector('h2')?.scrollIntoView({ block: 'nearest' }); }));
 
     const c = read();
     if (c) apply(c); else open(false);

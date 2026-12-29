@@ -39,6 +39,8 @@
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 5rem;
   }
+  /* Na telefonie dolny pasek Zadzwoń / Wycena nie może zasłaniać elementu z fokusem (WCAG 2.4.11). */
+  @media (max-width: 47.99rem) { html { scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); } }
   body { font-size: 1rem; line-height: 1.7; }
   h1, h2, h3 { font-weight: 300; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
   p { text-wrap: pretty; }
@@ -94,7 +96,7 @@
   .on-dark .btn-ghost::before { background: #fff; }
   .on-dark .btn-ghost:hover, .on-dark .btn-ghost:focus-visible { color: var(--color-dark); }
 
-  .more { display: inline-flex; align-items: center; gap: .6rem; font-size: .8125rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+  .more { display: inline-flex; align-items: center; min-height: 1.5rem; gap: .6rem; font-size: .8125rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
   .more span[aria-hidden] { transition: transform .25s; }
   .more:hover span[aria-hidden] { transform: translateX(4px); }
 

@@ -6,6 +6,9 @@ import MobileBar from '../components/MobileBar.astro';
 import Consent from '../components/Consent.astro';
 import { company, isProduction } from '../lib/site';
 import { href } from '../lib/url';
+import { getImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import type { ImageMetadata } from 'astro';
 import manropeUrl from '../assets/fonts/Manrope-normal-latin.woff2?url';
 
 interface Props {
@@ -14,8 +17,14 @@ interface Props {
   /** Dodatkowe obiekty JSON-LD dla tej strony. */
   schema?: Record<string, unknown>[];
   noindex?: boolean;
+  /** Zdjęcie do podglądu linku (Facebook, Messenger, WhatsApp). Domyślnie główna realizacja. */
+  image?: ImageMetadata;
 }
-const { title, description, schema = [], noindex = false } = Astro.props;
+const { title, description, schema = [], noindex = false, image } = Astro.props;
+const ogSrc = image ?? (await getCollection('realizacje')).filter((r) => r.data.wyrozniona).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc)[0]?.data.okladka;
+const og = ogSrc ? await getImage({ src: ogSrc, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 75 }) : null;
+// Marka zawsze na początku tytułu karty: „Profit S.C. | …”.
+const fullTitle = `${company.name} | ${title}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const robots = !isProduction || noindex ? 'noindex, nofollow' : 'index, follow';
 const siteUrl = new URL(import.meta.env.BASE_URL, Astro.site).href;
@@ -55,7 +64,7 @@ const jsonLd = [business, ...schema];
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
     <link rel="canonical" href={canonical} />
@@ -66,22 +75,27 @@ const jsonLd = [business, ...schema];
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pl_PL" />
     <meta property="og:site_name" content={company.name} />
-    <meta property="og:title" content={title} />
+    <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    {og && <meta property="og:image" content={new URL(og.src, Astro.site).href} />}
+    {og && <meta property="og:image:width" content="1200" />}
+    {og && <meta property="og:image:height" content="630" />}
+    <meta name="twitter:card" content={og ? 'summary_large_image' : 'summary'} />
     <link rel="preload" href={manropeUrl} as="font" type="font/woff2" crossorigin />
     <script is:inline>document.documentElement.classList.add('js');window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});</script>
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body class="min-h-dvh antialiased">
     <a href="#tresc" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-paper">Przejdź do treści</a>
+    <!-- Baner zgód tuż po „Przejdź do treści”: z klawiatury osiągalny od razu, zanim zasłoni coś niżej. -->
+    <Consent />
     <Header />
     <main id="tresc">
       <slot />
     </main>
     <Footer />
     <MobileBar />
-    <Consent />
     <script>
       const els = document.querySelectorAll('[data-reveal]');
       if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {

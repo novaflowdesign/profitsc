@@ -1,7 +1,7 @@
 ---
 tytul: "Meble odporne na dezynfekcję. Jaki materiał wybrać do gabinetu?"
-tytulSeo: "Meble odporne na dezynfekcję – jakie materiały do gabinetu lekarskiego i stomatologicznego"
-opis: "Porównanie materiałów na blaty i fronty mebli medycznych: HPL, konglomerat, spiek, stal nierdzewna, płyta laminowana i lakier. Co znosi dezynfekcję, wodę i codzienne użytkowanie."
+tytulSeo: "Meble odporne na dezynfekcję: materiały do gabinetu"
+opis: "Porównanie materiałów na blaty i fronty mebli medycznych: HPL, konglomerat, spiek, stal, płyta laminowana i lakier. Co znosi dezynfekcję i codzienną pracę."
 lead: "W gabinecie meble wyciera się środkiem dezynfekcyjnym wiele razy dziennie. Materiał, który w kuchni wytrzyma lata, w gabinecie może szybko stracić wygląd. Oto czym różnią się materiały, które najczęściej bierze się pod uwagę."
 grupa: firma
 usluga: /meble-do-gabinetu-lekarskiego/

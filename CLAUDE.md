@@ -25,6 +25,8 @@ Pełny brief: `BRIEF.md` (poza repo). Strategia i układy: `notatki/` (poza repo
 - Przed commitem: `npm run build` i sprawdzenie wyniku. Po udanym buildzie od razu commit i push na `main` (podgląd się aktualizuje), bez pytania o zgodę (decyzja użytkownika z 2026-12-29). Paczka produkcyjna i wdrożenie na Zenbox nadal tylko na wyraźne polecenie.
 
 ## Struktura
+- Tytuły stron: w `title` tylko część strony, bez marki. `Base.astro` dokłada z przodu „Profit S.C. | ” (decyzja użytkownika z 2026-12-29).
+- Strona główna, sekcja „Specjalizacje”: gabinety (duży kafel), kuchnie, szafy, łazienki. Zdjęcia w `src/assets/specjalizacje/` z `materialy/realizacje/`; gabinet tymczasowo zdjęciem recepcji.
 - Treść usług: `src/lib/services.ts` (szablon `src/pages/[usluga].astro`, huby przez `src/components/Hub.astro`).
 - Poradniki: `src/content/poradniki/*.md` (wartości we frontmatterze w cudzysłowach; braki jako `<mark class="todo">[DO UZUPEŁNIENIA: …]</mark>`; linki wewnętrzne od `/`, prefiks podglądu dodaje szablon).
 - Menu: „Dla firm” i „Dom i mieszkanie” mają rozwijane podmenu (lista z `servicesBusiness` / `servicesHome` w `site.ts`).

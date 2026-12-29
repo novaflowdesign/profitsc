@@ -1,6 +1,6 @@
 ---
 tytul: "Ile kosztuje zabudowa gabinetu stomatologicznego?"
-tytulSeo: "Ile kosztuje zabudowa gabinetu stomatologicznego? Od czego zależy cena"
+tytulSeo: "Ile kosztuje zabudowa gabinetu stomatologicznego?"
 opis: "Od czego zależy cena mebli do gabinetu stomatologicznego na wymiar, co podnosi koszt, a na czym można rozsądnie oszczędzić. Jak przygotować się do wyceny."
 lead: "Jednej ceny „za gabinet” nie ma, bo każdy gabinet ma inny rozkład, inny sprzęt i inny zakres mebli. Da się za to dokładnie powiedzieć, co wpływa na koszt i jak dostać wycenę, którą można porównać."
 grupa: firma

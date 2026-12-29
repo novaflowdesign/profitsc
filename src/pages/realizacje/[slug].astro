@@ -35,12 +35,12 @@ const story = [
   { t: 'Co zaprojektowaliśmy', v: d.rozwiazanie },
   ...(d.efekt ? [{ t: 'Efekt', v: d.efekt }] : []),
 ];
-const title = `${d.tytul}${miasto ? `, ${miasto}` : ''} | Realizacje Profit S.C.`;
+const title = `${d.tytul}${miasto ? `, ${miasto}` : ''}`;
 const description = hasTodo(d.rozwiazanie)
   ? `${d.tytul}${miasto ? ` (${miasto})` : ''}: realizacja Profit S.C., producenta mebli na wymiar z Chrzanowa.`
   : `${d.tytul}${miasto ? ` (${miasto})` : ''}. ${d.rozwiazanie}`.slice(0, 158);
 ---
-<Base title={title} description={description} schema={[breadcrumbSchema(Astro.site, crumbs)]}>
+<Base title={title} description={description} schema={[breadcrumbSchema(Astro.site, crumbs)]} image={r.data.okladka}>
   <article>
     <header class="wrap pt-8 md:pt-12">
       <Breadcrumbs items={crumbs} />

@@ -1,7 +1,7 @@
 ---
 tytul: "Ile kosztuje kuchnia na wymiar? Od czego zależy cena"
-tytulSeo: "Ile kosztuje kuchnia na wymiar? Co wpływa na cenę mebli kuchennych"
-opis: "Od czego zależy cena kuchni na wymiar: długość zabudowy, fronty, blat, okucia, oświetlenie i elementy nietypowe. Na czym warto oszczędzić, a na czym nie, i jak przygotować się do wyceny."
+tytulSeo: "Ile kosztuje kuchnia na wymiar? Co wpływa na cenę"
+opis: "Od czego zależy cena kuchni na wymiar: długość zabudowy, fronty, blat, okucia, oświetlenie i elementy nietypowe. Na czym warto oszczędzić, a na czym nie."
 lead: "Dwie kuchnie o tej samej długości mogą różnić się ceną kilkukrotnie. Różnicę robią fronty, blat i to, co jest w środku szafek. Oto, jak czytać wycenę."
 grupa: dom
 usluga: /kuchnie-na-wymiar/

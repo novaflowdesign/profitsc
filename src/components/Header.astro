@@ -26,7 +26,7 @@ const state = (path: string) => (current === href(path) ? 'page' : section === p
               <div class="flex items-center gap-1.5">
                 <a href={href(item.path)} class="py-2 transition-colors hover:hl aria-[current]:hl" aria-current={state(item.path)}>{item.label}</a>
                 {sub && (
-                  <button type="button" class="inline-flex h-8 w-5 items-center justify-center text-muted transition-transform hover:hl group-[.is-open]:rotate-180" aria-expanded="false" aria-controls={`podmenu-${i}`} data-dropdown-toggle>
+                  <button type="button" class="inline-flex h-8 w-6 items-center justify-center text-muted transition-transform hover:hl group-[.is-open]:rotate-180" aria-expanded="false" aria-controls={`podmenu-${i}`} data-dropdown-toggle>
                     <span class="sr-only">{item.label}: pokaż podstrony</span>
                     <Fragment set:html={chevron} />
                   </button>

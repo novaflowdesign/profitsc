@@ -4,7 +4,7 @@ import { href } from '../lib/url';
 interface Props { defaultType?: 'firma' | 'dom'; topic?: string; idPrefix?: string; source?: string }
 const { defaultType, topic = '', idPrefix = 'f', source = '' } = Astro.props;
 const id = (n: string) => `${idPrefix}-${n}`;
-const field = 'mt-2 block w-full border border-[#c9c5bd] aria-[invalid=true]:border-error bg-white px-4 py-3.5 text-base text-ink placeholder:text-[#77736c] transition-colors focus:border-ink focus:outline-none focus-visible:outline-2 focus-visible:outline-dark';
+const field = 'mt-2 block w-full border border-[#c9c5bd] aria-[invalid=true]:border-error bg-white px-4 py-3.5 text-base text-ink placeholder:text-[#77736c] transition-colors focus:border-ink';
 const label = 'text-[0.8125rem] font-semibold uppercase tracking-[0.1em]';
 ---
 <form

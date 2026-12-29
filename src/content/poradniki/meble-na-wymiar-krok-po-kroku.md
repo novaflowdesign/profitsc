@@ -1,7 +1,7 @@
 ---
 tytul: "Jak wygląda zamówienie mebli na wymiar krok po kroku"
-tytulSeo: "Zamówienie mebli na wymiar krok po kroku – pomiar, projekt, produkcja, montaż"
-opis: "Jak przebiega zamówienie mebli na wymiar: pierwsza rozmowa, pomiar, projekt i wycena, umowa, produkcja i montaż. Kiedy zamówić pomiar w nowym mieszkaniu i co przygotować."
+tytulSeo: "Zamówienie mebli na wymiar krok po kroku"
+opis: "Jak przebiega zamówienie mebli na wymiar: rozmowa, pomiar, projekt i wycena, umowa, produkcja i montaż. Kiedy zamówić pomiar w nowym mieszkaniu."
 lead: "Meble na wymiar to kilka etapów, a każdy wymaga od Ciebie innej decyzji. Wiedząc, co Cię czeka, łatwiej zaplanować remont i uniknąć przestojów."
 grupa: dom
 usluga: /dom-i-mieszkanie/

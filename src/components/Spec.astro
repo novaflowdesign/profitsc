@@ -1,0 +1,22 @@
+---
+// Podpis kafla specjalizacji: numer z kreską, tytuł (link), krótki opis, opcjonalne podlinki.
+import { href } from '../lib/url';
+interface Props {
+  n: string;
+  big?: boolean;
+  item: { title: string; text: string; path: string; links?: { label: string; path: string }[] };
+}
+const { n, item, big = false } = Astro.props;
+---
+<div class={big ? 'mt-6' : 'mt-4 sm:mt-6'}>
+  <p class="eyebrow">{n}</p>
+  <h3 class={`mt-3 ${big ? 'text-[1.75rem] md:text-[2.125rem]' : 'text-[1.125rem] sm:text-[1.375rem] md:text-[1.5rem]'}`}>
+    <a href={href(item.path)} class="hover:hl">{item.title}</a>
+  </h3>
+  <p class={`mt-2 text-muted ${big ? 'max-w-md' : 'text-[0.875rem] sm:text-[0.9375rem]'}`}>{item.text}</p>
+  {item.links && (
+    <ul class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem]">
+      {item.links.map((l) => <li><a href={href(l.path)} class="link">{l.label}</a></li>)}
+    </ul>
+  )}
+</div>

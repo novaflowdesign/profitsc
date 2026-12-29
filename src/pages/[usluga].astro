@@ -33,7 +33,7 @@ const schema = [
   serviceSchema(Astro.site, { name: s.h1, description: s.description, path, serviceType: s.serviceType, area: s.grupa === 'firma' ? 'polska' : 'lokalnie' }),
 ];
 ---
-<Base title={s.title} description={s.description} schema={schema}>
+<Base title={s.title} description={s.description} schema={schema} image={cover?.data.okladka}>
   <PageHead crumbs={crumbs} eyebrow={s.eyebrow} title={s.h1} lead={s.lead} image={cover?.data.okladka} imageAlt={cover?.data.okladkaAlt} fallback={s.fallback} />
 
   <!-- DLA KOGO -->

@@ -1,7 +1,7 @@
 ---
 tytul: "Jak zaplanować zabudowę gabinetu stomatologicznego i sterylizatorni"
-tytulSeo: "Jak zaplanować meble do gabinetu stomatologicznego i sterylizatorni – poradnik"
-opis: "Od czego zacząć planowanie mebli do gabinetu stomatologicznego: unit i przyłącza, ergonomia pracy z asystą, sterylizatornia ze strefą brudną i czystą, recepcja i zaplecze."
+tytulSeo: "Jak zaplanować meble do gabinetu stomatologicznego"
+opis: "Planowanie mebli do gabinetu stomatologicznego: unit i przyłącza, ergonomia pracy z asystą, sterylizatornia ze strefą brudną i czystą, recepcja i zaplecze."
 lead: "Dobra zabudowa gabinetu zaczyna się od sposobu pracy, a nie od wyboru kolorów. Oto kolejność decyzji, która pozwala uniknąć przeróbek po montażu."
 grupa: firma
 usluga: /meble-do-gabinetu-stomatologicznego/

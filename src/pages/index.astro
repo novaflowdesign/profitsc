@@ -3,12 +3,17 @@ import CallButton from '../components/CallButton.astro';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
+import Spec from '../components/Spec.astro';
+import imgGabinety from '../assets/specjalizacje/gabinety.jpg';
+import imgKuchnie from '../assets/specjalizacje/kuchnie.jpg';
+import imgSzafy from '../assets/specjalizacje/szafy.jpg';
+import imgLazienki from '../assets/specjalizacje/lazienki.jpg';
 import Todo from '../components/Todo.astro';
 import RealizacjaCard from '../components/RealizacjaCard.astro';
 import Steps from '../components/Steps.astro';
 import FaqList from '../components/FaqList.astro';
 import QuoteSection from '../components/QuoteSection.astro';
-import { company, servicesBusiness, servicesHome } from '../lib/site';
+import { company, servicesBusiness } from '../lib/site';
 import { references, quotes } from '../lib/services';
 import { href } from '../lib/url';
 
@@ -17,11 +22,16 @@ const featured = all.filter((r) => r.data.wyrozniona);
 const hero = featured[0];
 // Siatka pomija zdjęcie z hero, żeby się nie powtarzało.
 const grid = featured.slice(1, 4);
-// Kafle „dla firm / dom i mieszkanie”: drugie ujęcie realizacji, jeśli jest; inaczej okładka innej niż hero.
-const coverFor = (g: 'firma' | 'dom') => {
-  const r = all.find((x) => x.data.grupa === g && x.data.zdjecia.length) ?? all.find((x) => x.data.grupa === g && x.id !== hero?.id);
-  return r?.data.zdjecia[0]?.src ?? r?.data.okladka;
-};
+// Specjalizacje na stronie głównej. Zdjęcia od klienta (materialy/realizacje/), tymczasowe do czasu sesji.
+// [DO UZUPEŁNIENIA] zdjęcie gabinetu: na razie recepcja z folderu „biura”.
+const specs = [
+  { title: 'Gabinety stomatologiczne i lekarskie', text: 'Zabudowy gabinetów, sterylizatornie, recepcje i zaplecze. Powierzchnie łatwe do dezynfekcji.', path: '/meble-dla-firm/', img: imgGabinety, links: servicesBusiness.slice(0, 2) },
+  { title: 'Kuchnie na wymiar', text: 'Z wyspą, w zabudowie do sufitu, w otwartym salonie.', path: '/kuchnie-na-wymiar/', img: imgKuchnie },
+  { title: 'Szafy i garderoby', text: 'Wnękowe, przesuwne, pod skosy.', path: '/szafy-i-garderoby/', img: imgSzafy },
+  { title: 'Meble łazienkowe', text: 'Szafki podumywalkowe, słupki, zabudowy pralki.', path: '/meble-lazienkowe-na-wymiar/', img: imgLazienki },
+];
+const [main, ...rest] = specs;
+const also = servicesBusiness.slice(2);
 
 const faq = [
   { q: 'Ile kosztują meble na wymiar?', a: 'Cena zależy od wymiarów, materiału frontów i blatów, okuć (np. ciche domyki, szuflady na pełny wysuw), oświetlenia i liczby nietypowych elementów. Dokładną wycenę przygotowujemy po pomiarze i wyborze materiałów.', todo: 'orientacyjne ceny „od”, czy pomiar i projekt są płatne' },
@@ -33,8 +43,8 @@ const faq = [
 ];
 ---
 <Base
-  title="Meble na wymiar Chrzanów: gabinety, firmy i domy | Profit S.C."
-  description="Producent mebli na wymiar z Chrzanowa. Zabudowy gabinetów stomatologicznych i lekarskich, recepcje, biura i hotele oraz kuchnie i szafy. Pomiar, projekt, produkcja i montaż."
+  title="Meble na wymiar Chrzanów: gabinety, firmy i domy"
+  description="Producent mebli na wymiar z Chrzanowa. Zabudowy gabinetów stomatologicznych i lekarskich, recepcje, biura i hotele oraz kuchnie i szafy. Pomiar, projekt i montaż."
 >
   <!-- HERO: duże zdjęcie, tekst na pełnym białym panelu (czytelny na każdym ekranie) -->
   <section class="relative" aria-labelledby="h1">
@@ -61,29 +71,44 @@ const faq = [
     </div>
   </section>
 
-  <!-- DLA KOGO: firmy pierwsze -->
-  <section aria-labelledby="dla-kogo" class="wrap pt-20 md:pt-32">
-    <div class="max-w-2xl">
-      <p class="eyebrow">Co robimy</p>
-      <h2 id="dla-kogo" class="h-section mt-5">Zabudowy, które pasują do wnętrza i&nbsp;do sposobu pracy</h2>
+  <!-- SPECJALIZACJE: gabinety jako główny filar (duży kafel), potem kuchnie, szafy, łazienki. Podpisy pod zdjęciem, nie na nim. -->
+  <section aria-labelledby="specjalizacje" class="wrap pt-20 md:pt-32">
+    <div class="grid gap-6 md:grid-cols-12 md:items-end">
+      <div class="md:col-span-7">
+        <p class="eyebrow">Specjalizacje</p>
+        <h2 id="specjalizacje" class="h-section mt-5">Gabinety, kuchnie, szafy i&nbsp;łazienki</h2>
+      </div>
+      <p class="text-muted md:col-span-5 md:pb-1">Każde zlecenie prowadzimy sami: pomiar, projekt, produkcja w&nbsp;naszym zakładzie w&nbsp;Chrzanowie i&nbsp;montaż u&nbsp;Ciebie.</p>
     </div>
-    <div class="mt-12 grid gap-12 md:mt-16 md:grid-cols-2 md:gap-10">
-      {[
-        { label: 'Dla firm', title: 'Gabinety, salony, biura i hotele', text: 'Meble łatwe w utrzymaniu czystości, jeden wykonawca i jeden termin, faktura VAT.', items: servicesBusiness, cover: coverFor('firma'), fb: 'recepcja' as const, path: '/meble-dla-firm/' },
-        { label: 'Dom i mieszkanie', title: 'Kuchnie, szafy i łazienki', text: 'Meble dopasowane do ścian, które nie zawsze są proste, i do tego, jak naprawdę mieszkasz.', items: servicesHome, cover: coverFor('dom'), fb: 'kuchnia' as const, path: '/dom-i-mieszkanie/' },
-      ].map((g) => (
-        <article data-reveal>
-          <a href={href(g.path)} class="img-zoom block" tabindex="-1" aria-hidden="true">
-            <Photo src={g.cover} alt="" fallback={g.fb} fallbackLabel={g.title.toLowerCase()} class="aspect-[3/2]" sizes="(min-width: 768px) 50vw, 100vw" />
+
+    <div class="mt-12 grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-8 md:mt-16 md:grid-cols-12 md:gap-y-14">
+      <article class="col-span-2 flex flex-col md:col-span-6 md:row-span-2" data-reveal>
+        <a href={href(main.path)} class="img-zoom block md:flex-1" tabindex="-1" aria-hidden="true">
+          <Photo src={main.img} alt="" class="aspect-[4/5] md:aspect-auto md:h-full" sizes="(min-width: 768px) 50vw, 100vw" />
+        </a>
+        <Spec n="01" item={main} big />
+      </article>
+      <article class="col-span-2 md:col-span-6" data-reveal>
+        <a href={href(rest[0].path)} class="img-zoom block" tabindex="-1" aria-hidden="true">
+          <Photo src={rest[0].img} alt="" class="aspect-[3/2]" sizes="(min-width: 768px) 50vw, 100vw" />
+        </a>
+        <Spec n="02" item={rest[0]} />
+      </article>
+      {rest.slice(1).map((it, i) => (
+        <article class="col-span-1 md:col-span-3" data-reveal>
+          <a href={href(it.path)} class="img-zoom block" tabindex="-1" aria-hidden="true">
+            <Photo src={it.img} alt="" class="aspect-[4/5]" sizes="(min-width: 768px) 25vw, 50vw" />
           </a>
-          <p class="eyebrow mt-8">{g.label}</p>
-          <h3 class="mt-3 text-[1.625rem] md:text-[1.875rem]"><a href={href(g.path)} class="hover:hl">{g.title}</a></h3>
-          <p class="mt-3 max-w-md text-muted">{g.text}</p>
-          <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2.5 text-[0.9375rem]">
-            {g.items.map((s) => <li><a href={href(s.path)} class="link">{s.label}</a></li>)}
-          </ul>
+          <Spec n={`0${i + 3}`} item={it} />
         </article>
       ))}
+    </div>
+
+    <div class="mt-14 flex flex-wrap items-baseline gap-x-5 gap-y-2 border-t border-line pt-6 text-[0.9375rem] md:mt-16">
+      <p class="text-muted">Robimy też:</p>
+      <ul class="flex flex-wrap gap-x-5 gap-y-2">
+        {also.map((s) => <li><a href={href(s.path)} class="link whitespace-nowrap">{s.label}</a></li>)}
+      </ul>
     </div>
   </section>
 
