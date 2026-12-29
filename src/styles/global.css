@@ -110,6 +110,19 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Specjalizacje na stronie głównej: rozszerzanie kafla pod kursorem (od 1024 px). */
+  @media (min-width: 64rem) {
+    .spec-row > article { flex: 1 1 0; min-width: 0; transition: flex-grow .6s cubic-bezier(.4, 0, .2, 1); }
+    .spec-row > article:first-child,
+    .spec-row:has(> article:hover, > article:focus-within) > article:hover,
+    .spec-row:has(> article:hover, > article:focus-within) > article:focus-within { flex-grow: 2.2; }
+    .spec-row:has(> article:hover, > article:focus-within) > article:first-child:not(:hover, :focus-within) { flex-grow: 1; }
+    .spec-desc { grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .6s cubic-bezier(.4, 0, .2, 1), opacity .4s; }
+    .spec-row > article:first-child .spec-desc,
+    .spec-row > article:hover .spec-desc,
+    .spec-row > article:focus-within .spec-desc { grid-template-rows: 1fr; opacity: 1; }
+    .spec-row:has(> article:hover, > article:focus-within) > article:first-child:not(:hover, :focus-within) .spec-desc { grid-template-rows: 0fr; opacity: 0; }
+  }
   .js [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity .8s ease, transform .8s ease; }
   .js [data-reveal].is-visible { opacity: 1; transform: none; }
 }
