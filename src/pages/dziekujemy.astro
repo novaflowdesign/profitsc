@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Todo from '../components/Todo.astro';
 import { mainPhone } from '../lib/site';
 import { href } from '../lib/url';
 ---
@@ -9,11 +8,11 @@ import { href } from '../lib/url';
     <div class="max-w-2xl">
       <p class="eyebrow">Zapytanie wysłane</p>
       <h1 id="h1" class="h-display mt-5">Dziękujemy, odezwiemy się</h1>
-      <p class="lead mt-6">Twoje zapytanie do nas dotarło. Przeczytamy je i oddzwonimy albo odpiszemy na podany kontakt. <Todo note="czas odpowiedzi" /></p>
+      <p class="lead mt-6">Twoje zapytanie do nas dotarło. Wkrótce się z Tobą skontaktujemy: oddzwonimy albo odpiszemy na podany kontakt.</p>
       <ol class="mt-12 border-t border-line">
-        <li class="grid grid-cols-[3rem_1fr] border-b border-line py-5"><span class="text-[0.8125rem] font-semibold tracking-[0.14em] text-accent">01</span><span>Kontaktujemy się i dopytujemy o szczegóły.</span></li>
-        <li class="grid grid-cols-[3rem_1fr] border-b border-line py-5"><span class="text-[0.8125rem] font-semibold tracking-[0.14em] text-accent">02</span><span>Umawiamy pomiar na miejscu.</span></li>
-        <li class="grid grid-cols-[3rem_1fr] border-b border-line py-5"><span class="text-[0.8125rem] font-semibold tracking-[0.14em] text-accent">03</span><span>Przygotowujemy projekt i wycenę.</span></li>
+        <li class="grid grid-cols-[3rem_1fr] border-b border-line py-5"><span class="text-[0.8125rem] font-semibold tracking-[0.14em] text-ink">01</span><span>Kontaktujemy się i dopytujemy o szczegóły.</span></li>
+        <li class="grid grid-cols-[3rem_1fr] border-b border-line py-5"><span class="text-[0.8125rem] font-semibold tracking-[0.14em] text-ink">02</span><span>Umawiamy pomiar na miejscu.</span></li>
+        <li class="grid grid-cols-[3rem_1fr] border-b border-line py-5"><span class="text-[0.8125rem] font-semibold tracking-[0.14em] text-ink">03</span><span>Przygotowujemy projekt i wycenę.</span></li>
       </ol>
       <p class="mt-10 text-muted">Jeśli sprawa jest pilna, zadzwoń: <a href={`tel:${mainPhone.tel}`} data-track="phone" class="link text-ink">{mainPhone.display}</a></p>
       <div class="mt-10 flex flex-col gap-3 sm:flex-row">

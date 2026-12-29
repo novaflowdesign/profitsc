@@ -78,7 +78,7 @@ const faq = [
             <Photo src={g.cover} alt="" fallback={g.fb} fallbackLabel={g.title.toLowerCase()} class="aspect-[3/2]" sizes="(min-width: 768px) 50vw, 100vw" />
           </a>
           <p class="eyebrow mt-8">{g.label}</p>
-          <h3 class="mt-3 text-[1.625rem] md:text-[1.875rem]"><a href={href(g.path)} class="hover:text-accent">{g.title}</a></h3>
+          <h3 class="mt-3 text-[1.625rem] md:text-[1.875rem]"><a href={href(g.path)} class="hover:hl">{g.title}</a></h3>
           <p class="mt-3 max-w-md text-muted">{g.text}</p>
           <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2.5 text-[0.9375rem]">
             {g.items.map((s) => <li><a href={href(s.path)} class="link">{s.label}</a></li>)}

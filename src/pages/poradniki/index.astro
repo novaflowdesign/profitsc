@@ -28,7 +28,7 @@ const crumbs = [{ label: 'Poradniki', path: '/poradniki/' }];
         {g.items.map((p) => (
           <li class="border-b border-line">
             <a href={href(`/poradniki/${p.id}/`)} class="group grid gap-3 py-8 md:grid-cols-12 md:items-baseline md:gap-8 md:py-10">
-              <h3 class="text-[1.375rem] transition-colors group-hover:text-accent md:col-span-5 md:text-[1.625rem]">{p.data.tytul}</h3>
+              <h3 class="text-[1.375rem] transition-colors group-hover:hl md:col-span-5 md:text-[1.625rem]">{p.data.tytul}</h3>
               <p class="text-muted md:col-span-5">{p.data.lead}</p>
               <span class="text-[0.8125rem] text-muted md:col-span-2 md:text-right">{readingMinutes(p.body)} min czytania <span aria-hidden="true" class="ml-1 inline-block transition-transform group-hover:translate-x-1">→</span></span>
             </a>

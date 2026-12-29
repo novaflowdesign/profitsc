@@ -76,7 +76,7 @@ const schema = [
     <div class="mt-12 grid gap-x-16 gap-y-12 md:mt-16 md:grid-cols-2">
       {s.scope.map((it, i) => (
         <div class="border-t border-line pt-6" data-reveal>
-          <span class="text-[0.8125rem] font-semibold tracking-[0.14em] text-accent" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <span class="text-[0.8125rem] font-semibold tracking-[0.14em] text-ink" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <h3 class="mt-3 text-[1.375rem] font-normal">{it.t}</h3>
           <p class="mt-3 max-w-prose text-muted">{it.d}</p>
         </div>
@@ -129,7 +129,7 @@ const schema = [
       </div>
       <div class="md:col-span-8">
         <ul class="border-t border-line">
-          {s.priceFactors.map((p) => <li class="flex gap-4 border-b border-line py-4"><span aria-hidden="true" class="mt-[0.7em] h-px w-4 shrink-0 bg-accent"></span><span class="first-letter:uppercase">{p}</span></li>)}
+          {s.priceFactors.map((p) => <li class="flex gap-4 border-b border-line py-4"><span aria-hidden="true" class="mt-[0.7em] h-0.5 w-4 shrink-0 bg-accent"></span><span class="first-letter:uppercase">{p}</span></li>)}
         </ul>
         <p class="mt-8 max-w-prose text-muted">Dokładną wycenę przygotowujemy po pomiarze i wyborze materiałów. Na pierwszą rozmowę wystarczy opis albo szkic z wymiarami.</p>
         <p class="mt-4 max-w-prose text-muted"><span class="font-semibold text-ink">Gwarancja i serwis:</span> <Todo note="okres gwarancji, serwis po montażu" /></p>
@@ -167,7 +167,7 @@ const schema = [
       <h2 id="poradniki" class="text-[0.8125rem] font-semibold uppercase tracking-[0.14em] text-muted">Poradniki</h2>
       <ul class="mt-6 grid gap-x-8 border-t border-line md:grid-cols-2">
         {guides.map((g) => (
-          <li class="border-b border-line"><a href={href(`/poradniki/${g.id}/`)} class="group flex items-baseline justify-between gap-6 py-6 text-[1.1875rem] hover:text-accent">{g.data.tytul}<span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span></a></li>
+          <li class="border-b border-line"><a href={href(`/poradniki/${g.id}/`)} class="group flex items-baseline justify-between gap-6 py-6 text-[1.1875rem] hover:hl">{g.data.tytul}<span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span></a></li>
         ))}
       </ul>
     </section>

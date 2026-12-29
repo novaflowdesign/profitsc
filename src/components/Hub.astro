@@ -46,8 +46,8 @@ const guides = (await getCollection('poradniki')).filter((g) => g.data.grupa ===
       {list.map((s, i) => (
         <li class="border-b border-line">
           <a href={href(`/${s.slug}/`)} class="group grid gap-3 py-8 md:grid-cols-12 md:items-baseline md:gap-8 md:py-10">
-            <span class="text-[0.8125rem] font-semibold tracking-[0.14em] text-accent md:col-span-1" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-            <h3 class="text-[1.5rem] transition-colors group-hover:text-accent md:col-span-4 md:text-[1.875rem]">{s.label}</h3>
+            <span class="text-[0.8125rem] font-semibold tracking-[0.14em] text-ink md:col-span-1" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="text-[1.5rem] transition-colors group-hover:hl md:col-span-4 md:text-[1.875rem]">{s.label}</h3>
             <p class="text-muted md:col-span-6">{s.lead}</p>
             <span class="hidden text-right text-xl transition-transform group-hover:translate-x-1 md:col-span-1 md:block" aria-hidden="true">→</span>
           </a>
@@ -129,7 +129,7 @@ const guides = (await getCollection('poradniki')).filter((g) => g.data.grupa ===
       </div>
       <ul class="mt-6 grid gap-x-8 border-t border-line md:grid-cols-2">
         {guides.map((g) => (
-          <li class="border-b border-line"><a href={href(`/poradniki/${g.id}/`)} class="group flex items-baseline justify-between gap-6 py-6 text-[1.1875rem] hover:text-accent">{g.data.tytul}<span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span></a></li>
+          <li class="border-b border-line"><a href={href(`/poradniki/${g.id}/`)} class="group flex items-baseline justify-between gap-6 py-6 text-[1.1875rem] hover:hl">{g.data.tytul}<span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span></a></li>
         ))}
       </ul>
     </section>

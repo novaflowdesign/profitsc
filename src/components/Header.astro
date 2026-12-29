@@ -23,9 +23,9 @@ const state = (path: string) => (current === href(path) ? 'page' : section === p
           return (
             <li class="group relative" data-dropdown={sub ? '' : undefined}>
               <div class="flex items-center gap-1.5">
-                <a href={href(item.path)} class="py-2 transition-colors hover:text-accent aria-[current]:text-accent" aria-current={state(item.path)}>{item.label}</a>
+                <a href={href(item.path)} class="py-2 transition-colors hover:hl aria-[current]:hl" aria-current={state(item.path)}>{item.label}</a>
                 {sub && (
-                  <button type="button" class="inline-flex h-8 w-5 items-center justify-center text-muted transition-transform hover:text-accent group-[.is-open]:rotate-180" aria-expanded="false" aria-controls={`podmenu-${i}`} data-dropdown-toggle>
+                  <button type="button" class="inline-flex h-8 w-5 items-center justify-center text-muted transition-transform hover:hl group-[.is-open]:rotate-180" aria-expanded="false" aria-controls={`podmenu-${i}`} data-dropdown-toggle>
                     <span class="sr-only">{item.label}: pokaż podstrony</span>
                     <Fragment set:html={chevron} />
                   </button>
@@ -35,7 +35,7 @@ const state = (path: string) => (current === href(path) ? 'page' : section === p
                 <div id={`podmenu-${i}`} class="invisible absolute top-full left-1/2 z-50 -translate-x-1/2 pt-5 opacity-0 transition-[opacity,visibility] duration-200 group-hover:visible group-hover:opacity-100 group-[.is-open]:visible group-[.is-open]:opacity-100">
                   <ul class="w-80 whitespace-normal border border-line bg-white py-3 shadow-[0_16px_40px_rgba(0,0,0,.08)]">
                     {sub.map((s) => (
-                      <li><a href={href(s.path)} class="block px-6 py-2.5 font-normal transition-colors hover:bg-alt hover:text-accent aria-[current]:text-accent" aria-current={current === href(s.path) ? 'page' : undefined}>{s.label}</a></li>
+                      <li><a href={href(s.path)} class="block px-6 py-2.5 font-normal transition-colors hover:bg-alt hover:hl aria-[current]:hl" aria-current={current === href(s.path) ? 'page' : undefined}>{s.label}</a></li>
                     ))}
                     <li class="mx-6 mt-2 border-t border-line pt-3 pb-1"><a href={href(item.path)} class="more flex w-full justify-between gap-4 text-[0.75rem] leading-snug"><span>{item.all}</span> <span aria-hidden="true">→</span></a></li>
                   </ul>
