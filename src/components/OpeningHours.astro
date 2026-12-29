@@ -1,0 +1,22 @@
+---
+// Godziny pracy dzień po dniu (jak w Profilu Firmy w Google). Dane z company.openingHours.
+import { company } from '../lib/site';
+interface Props { class?: string; closedClass?: string }
+const { class: cls = '', closedClass = 'text-muted' } = Astro.props;
+const days = [
+  ['Monday', 'Poniedziałek'], ['Tuesday', 'Wtorek'], ['Wednesday', 'Środa'], ['Thursday', 'Czwartek'],
+  ['Friday', 'Piątek'], ['Saturday', 'Sobota'], ['Sunday', 'Niedziela'],
+] as const;
+const rows = days.map(([en, pl]) => {
+  const h = company.openingHours.find((o) => (o.days as readonly string[]).includes(en));
+  return { pl, time: h ? `${h.opens.replace(/^0/, '')}–${h.closes.replace(/^0/, '')}` : null };
+});
+---
+<dl class={`grid max-w-[18rem] grid-cols-[1fr_auto] gap-x-8 gap-y-1 ${cls}`}>
+  {rows.map((r) => (
+    <>
+      <dt>{r.pl}</dt>
+      <dd class={`tabular-nums ${r.time ? '' : closedClass}`}>{r.time ?? 'Nieczynne'}</dd>
+    </>
+  ))}
+</dl>
