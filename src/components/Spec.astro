@@ -8,14 +8,14 @@ interface Props {
 }
 const { n, item, big = false } = Astro.props;
 ---
-<div class={big ? 'mt-6' : 'mt-4 sm:mt-6'}>
+<div class={big ? 'mt-5' : 'mt-3 sm:mt-5'}>
   <p class="eyebrow">{n}</p>
-  <h3 class={`mt-3 ${big ? 'text-[1.75rem] md:text-[2.125rem]' : 'text-[1.125rem] sm:text-[1.375rem] md:text-[1.5rem]'}`}>
+  <h3 class={`mt-2.5 ${big ? 'text-[1.375rem] md:text-[1.5rem]' : 'text-[0.9375rem] leading-snug sm:text-[1.125rem] lg:text-[1.25rem]'}`}>
     <a href={href(item.path)} class="hover:hl">{item.title}</a>
   </h3>
-  <p class={`mt-2 text-muted ${big ? 'max-w-md' : 'text-[0.875rem] sm:text-[0.9375rem]'}`}>{item.text}</p>
+  <p class={`mt-2 text-muted ${big ? 'max-w-md text-[0.9375rem]' : 'hidden text-[0.875rem] sm:block'}`}>{item.text}</p>
   {item.links && (
-    <ul class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem]">
+    <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-[0.875rem]">
       {item.links.map((l) => <li><a href={href(l.path)} class="link">{l.label}</a></li>)}
     </ul>
   )}

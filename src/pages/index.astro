@@ -30,7 +30,6 @@ const specs = [
   { title: 'Szafy i garderoby', text: 'Wnękowe, przesuwne, pod skosy.', path: '/szafy-i-garderoby/', img: imgSzafy },
   { title: 'Meble łazienkowe', text: 'Szafki podumywalkowe, słupki, zabudowy pralki.', path: '/meble-lazienkowe-na-wymiar/', img: imgLazienki },
 ];
-const [main, ...rest] = specs;
 const also = servicesBusiness.slice(2);
 
 const faq = [
@@ -81,25 +80,13 @@ const faq = [
       <p class="text-muted md:col-span-5 md:pb-1">Każde zlecenie prowadzimy sami: pomiar, projekt, produkcja w&nbsp;naszym zakładzie w&nbsp;Chrzanowie i&nbsp;montaż u&nbsp;Ciebie.</p>
     </div>
 
-    <div class="mt-12 grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-8 md:mt-16 md:grid-cols-12 md:gap-y-14">
-      <article class="col-span-2 flex flex-col md:col-span-6 md:row-span-2" data-reveal>
-        <a href={href(main.path)} class="img-zoom block md:flex-1" tabindex="-1" aria-hidden="true">
-          <Photo src={main.img} alt="" class="aspect-[4/5] md:aspect-auto md:h-full" sizes="(min-width: 768px) 50vw, 100vw" />
-        </a>
-        <Spec n="01" item={main} big />
-      </article>
-      <article class="col-span-2 md:col-span-6" data-reveal>
-        <a href={href(rest[0].path)} class="img-zoom block" tabindex="-1" aria-hidden="true">
-          <Photo src={rest[0].img} alt="" class="aspect-[3/2]" sizes="(min-width: 768px) 50vw, 100vw" />
-        </a>
-        <Spec n="02" item={rest[0]} />
-      </article>
-      {rest.slice(1).map((it, i) => (
-        <article class="col-span-1 md:col-span-3" data-reveal>
+    <div class="mt-12 grid grid-cols-3 gap-x-3 gap-y-10 sm:gap-x-6 md:mt-14 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+      {specs.map((it, i) => (
+        <article class={i === 0 ? 'col-span-3 lg:col-span-1' : ''} data-reveal>
           <a href={href(it.path)} class="img-zoom block" tabindex="-1" aria-hidden="true">
-            <Photo src={it.img} alt="" class="aspect-[4/5]" sizes="(min-width: 768px) 25vw, 50vw" />
+            <Photo src={it.img} alt="" class={`${i === 0 ? 'aspect-[3/2]' : 'aspect-[3/4]'} lg:aspect-auto lg:h-[21rem]`} sizes={i === 0 ? '(min-width: 1024px) 33vw, 100vw' : '(min-width: 1024px) 22vw, 33vw'} />
           </a>
-          <Spec n={`0${i + 3}`} item={it} />
+          <Spec n={`0${i + 1}`} item={it} big={i === 0} />
         </article>
       ))}
     </div>
