@@ -1,0 +1,35 @@
+name: Paczka produkcyjna (Zenbox)
+
+# Uruchamiana ręcznie: Actions → „Paczka produkcyjna” → Run workflow.
+# Wynik: plik ZIP z zawartością public_html do pobrania z zakładki Artifacts.
+# Nic nie jest wysyłane na serwer automatycznie. Nieudana kontrola = brak paczki.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  paczka:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Składnia i testy PHP
+        run: |
+          for f in server/*.php server/_lib/*.php server/tests/*.php; do php -l "$f"; done
+          php server/tests/test.php
+      - name: Sprawdzenie typów
+        run: npx astro check
+      - name: Build produkcyjny + kontrola braków + ZIP
+        run: npm run build:production
+      - uses: actions/upload-artifact@v4
+        with:
+          name: profit-sc-public_html
+          path: release/*.zip
+          if-no-files-found: error
+          retention-days: 30

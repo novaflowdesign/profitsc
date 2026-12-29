@@ -6,8 +6,9 @@
     "dev": "astro dev",
     "build": "astro check && astro build",
     "build:preview": "BUILD_TARGET=preview astro build",
-    "build:production": "BUILD_TARGET=production astro build",
-    "preview": "astro preview"
+    "build:production": "BUILD_TARGET=production astro build && node scripts/production.mjs",
+    "preview": "astro preview",
+    "build:production:draft": "BUILD_TARGET=production astro build && PROFIT_DRAFT=1 node scripts/production.mjs"
   },
   "dependencies": {
     "astro": "^7.3.8"

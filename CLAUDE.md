@@ -24,6 +24,13 @@ Pełny brief: `BRIEF.md` (poza repo). Strategia i układy: `notatki/` (poza repo
 - Linki wewnętrzne zawsze przez `href()` z `src/lib/url.ts` (obsługa `base` na Pages).
 - Przed commitem: `npm run build` i sprawdzenie wyniku. Commit/push dopiero po akceptacji użytkownika.
 
+## Struktura
+- Treść usług: `src/lib/services.ts` (szablon `src/pages/[usluga].astro`, huby przez `src/components/Hub.astro`).
+- Serwer: `server/` (formularz PHP, ALTCHA, PHPMailer w `_lib/`, szablon `.htaccess`, przykład konfiguracji). Kopiowane do `dist/` tylko w buildzie produkcyjnym (`scripts/production.mjs`).
+- Analityka: identyfikatory w `analytics` w `src/lib/site.ts`; baner `src/components/Consent.astro`.
+- Wdrożenie: `WDROZENIE.md`.
+
 ## Build
 - `npm run build:preview`: GitHub Pages, base `/profitsc/`, `noindex`, formularz nieaktywny.
-- `npm run build:production`: Zenbox, base `/`, sitemap, PHP, `.htaccess`.
+- `npm run build:production`: Zenbox, base `/`, sitemap, PHP, `.htaccess`, kontrola braków, ZIP w `release/`.
+- `npm run build:production:draft`: to samo bez ZIP, przechodzi mimo braków (tylko testy lokalne).

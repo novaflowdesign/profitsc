@@ -32,9 +32,21 @@ jobs:
         with:
           path: dist
 
+  # Składnia PHP i testy formularza (PHP jest dostępne na runnerze Ubuntu).
+  php:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wersja PHP
+        run: php -v
+      - name: Składnia
+        run: for f in server/*.php server/_lib/*.php server/tests/*.php; do php -l "$f"; done
+      - name: Testy ALTCHA i limitu
+        run: php server/tests/test.php
+
   # Publikuje tylko po udanym buildzie; nieudany build zostawia poprzednią wersję.
   deploy:
-    needs: build
+    needs: [build, php]
     runs-on: ubuntu-latest
     environment:
       name: github-pages
